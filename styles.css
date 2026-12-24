@@ -494,6 +494,70 @@ button {
   color: var(--ink-muted);
 }
 
+.hero-author-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.hero-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid var(--rule-strong);
+  flex-shrink: 0;
+}
+
+.hero-author-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-author-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.hero-author-name strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-author-name .mono {
+  font-size: 0.76rem;
+}
+
+.hero-author-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.hero-gh-sublink {
+  color: var(--ink-muted);
+  transition: color 0.16s ease;
+}
+
+.hero-gh-sublink:hover {
+  color: var(--accent);
+}
+
 /* ==========================================================================
    Sections
    ========================================================================== */
