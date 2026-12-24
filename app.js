@@ -828,7 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initArchive();
   initScrollSpy();
 
-  $("#copy-profile-btn").addEventListener("click", () => {
-    copyText("https://github.com/livejpsingh", "Copied github.com/livejpsingh");
+  $("#copy-email-btn").addEventListener("click", () => {
+    copyText("livejpsingh@gmail.com", "Copied livejpsingh@gmail.com");
   });
 });

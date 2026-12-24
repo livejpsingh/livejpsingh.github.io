@@ -342,27 +342,36 @@
     <section class="section section-ruled contact-section" id="contact">
       <div class="container contact-grid">
         <div>
-          <p class="eyebrow">Connect</p>
+          <p class="eyebrow">Contact</p>
           <h2 class="contact-title">Available for software engineering roles and technical collaboration.</h2>
           <p class="contact-copy">
-            Based in Noida, India. Explore the source code directly on GitHub, inspect open repositories, or start a discussion on any project.
+            Based in Noida, India. Reach out directly at
+            <a href="mailto:livejpsingh@gmail.com" class="inline-link mono" id="contact-email-link">livejpsingh@gmail.com</a>,
+            explore the source code on GitHub, or start a discussion on any open repository.
           </p>
         </div>
 
         <div class="contact-actions">
           <a
+            href="mailto:livejpsingh@gmail.com"
+            class="btn btn-primary btn-lg"
+            id="contact-email-btn"
+          >
+            Email me
+            <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn">
+            Copy email address
+          </button>
+          <a
             href="https://github.com/livejpsingh"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-primary btn-lg"
+            class="contact-meta-link"
             id="contact-github-btn"
           >
-            View GitHub profile
-            <span aria-hidden="true">↗</span>
+            View GitHub profile ↗
           </a>
-          <button type="button" class="btn btn-secondary btn-lg" id="copy-profile-btn">
-            Copy profile link
-          </button>
           <a
             href="https://github.com/livejpsingh/ai-session-vault/discussions"
             target="_blank"
@@ -378,7 +387,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; Built from public GitHub data for <span class="mono">@livejpsingh</span>.</p>
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
       <a href="#top" class="footer-top-link">Back to top ↑</a>
     </div>
   </footer>
