@@ -42,6 +42,125 @@
         <a href="#work" class="nav-link" id="nav-work">Work</a>
         <a href="#footprint" class="nav-link" id="nav-footprint">Languages</a>
         <a href="#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="blog/java.html" class="nav-dropdown-item" role="menuitem" id="dd-java">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+
+              <a href="blog/typescript.html" class="nav-dropdown-item" role="menuitem" id="dd-typescript">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+
+              <a href="blog/python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+
+              <a href="blog/c-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-c">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+
+              <a href="blog/kotlin-android.html" class="nav-dropdown-item" role="menuitem" id="dd-kotlin">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+
+              <a href="blog/go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+
+              <a href="blog/security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+
+              <a href="blog/distributed-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-distributed">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="blog/index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <a href="#contact" class="nav-link" id="nav-contact">Contact</a>
       </nav>
 
@@ -92,6 +211,31 @@
       <a href="#capabilities" class="mobile-nav-link">Engineering Focus</a>
       <a href="#work" class="mobile-nav-link">Selected Work</a>
       <a href="#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list" hidden>
+          <a href="blog/java.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="blog/typescript.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="blog/python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="blog/c-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="blog/kotlin-android.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="blog/go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="blog/security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="blog/distributed-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="blog/index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
       <a href="#archive" class="mobile-nav-link">Repository Archive</a>
       <a href="#contact" class="mobile-nav-link">Contact</a>
       <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
@@ -339,6 +483,154 @@
       </div>
     </section>
 
+    <!-- Engineering Guides & Tutorials -->
+    <section class="section section-ruled" id="tutorials">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Blog &amp; Engineering Guides</p>
+            <h2 class="section-title">Senior-level skill monographs</h2>
+          </div>
+          <p class="section-intro">
+            Production engineering deep-dives extracted from the repositories above — focused on runtime internals, concurrency, failure modes, and security boundaries rather than introductory syntax.
+          </p>
+        </div>
+
+        <div class="tutorials-grid">
+          <a href="blog/java.html" class="tutorial-card tutorial-card-featured" id="tut-card-java">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#B54826"></span>
+                <span>Java 25 &middot; 48.0% of codebase</span>
+              </span>
+              <span class="tutorial-level-pill">Senior / Staff</span>
+            </div>
+            <h3 class="tutorial-card-heading">Java 25 &amp; JVM Engineering</h3>
+            <p class="tutorial-card-summary">
+              Java Memory Model happens-before edges, Virtual Threads without carrier pinning, ScopedValue (JEP 506), generational ZGC vs G1GC tuning, Spring Boot 3.5 / 4 transaction boundaries, Kafka outbox idempotency, and JFR continuous profiling.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">9 chapters &middot; 28 min</span>
+              <span class="tutorial-read-link">Read guide →</span>
+            </div>
+          </a>
+
+          <a href="blog/security.html" class="tutorial-card" id="tut-card-security">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#8C3B2B"></span>
+                <span>AppSec &amp; PQC</span>
+              </span>
+              <span class="tutorial-level-pill">Staff</span>
+            </div>
+            <h3 class="tutorial-card-heading">Zero Trust &amp; PQC</h3>
+            <p class="tutorial-card-summary">
+              OPA Rego PDPs, Redis revocation kill switches, JIT privilege, PostgreSQL FORCE RLS, ML-KEM-1024 / ML-DSA-87, and evidence-first AI-SAST.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">18 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+
+          <a href="blog/c-systems.html" class="tutorial-card" id="tut-card-c">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#5A6572"></span>
+                <span>C17 Systems</span>
+              </span>
+              <span class="tutorial-level-pill">Senior</span>
+            </div>
+            <h3 class="tutorial-card-heading">C17 &amp; Storage Engines</h3>
+            <p class="tutorial-card-summary">
+              64-way lock striping, cache-line padding, custom slab allocators, Castagnoli CRC32C AOF recovery, and ThreadSanitizer discipline.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">16 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+
+          <a href="blog/typescript.html" class="tutorial-card" id="tut-card-ts">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#3E6B89"></span>
+                <span>TypeScript</span>
+              </span>
+              <span class="tutorial-level-pill">Senior</span>
+            </div>
+            <h3 class="tutorial-card-heading">TypeScript &amp; Node.js</h3>
+            <p class="tutorial-card-summary">
+              Exhaustive discriminated unions, zero-dependency binary parsers, stdio JSON-RPC MCP servers, Angular 19 signals, and React 19 hardening.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">15 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+
+          <a href="blog/python.html" class="tutorial-card" id="tut-card-python">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#2A485C"></span>
+                <span>Python &amp; Data</span>
+              </span>
+              <span class="tutorial-level-pill">Senior</span>
+            </div>
+            <h3 class="tutorial-card-heading">Python, AI &amp; Lakehouse</h3>
+            <p class="tutorial-card-summary">
+              Plugin ScannerAdapters, bounded multi-agent state graphs, SARIF 2.1.0, PySpark + DuckDB Medallion pipelines, and KS/PSI drift checks.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">17 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+
+          <a href="blog/kotlin-android.html" class="tutorial-card" id="tut-card-kotlin">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#7C5A3C"></span>
+                <span>Kotlin &amp; Android</span>
+              </span>
+              <span class="tutorial-level-pill">Senior</span>
+            </div>
+            <h3 class="tutorial-card-heading">Kotlin &amp; Compose</h3>
+            <p class="tutorial-card-summary">
+              Structured coroutines, StateFlow UDF, recomposition stability, two-tier DataStore offline caches, single-flight checkout, and R8 rules.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">14 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+
+          <a href="blog/go.html" class="tutorial-card" id="tut-card-go">
+            <div class="tutorial-card-head">
+              <span class="tutorial-card-lang">
+                <span class="lang-dot" style="background:#2E746E"></span>
+                <span>Go &middot; Gateways</span>
+              </span>
+              <span class="tutorial-level-pill">Senior</span>
+            </div>
+            <h3 class="tutorial-card-heading">Go Reverse Proxies</h3>
+            <p class="tutorial-card-summary">
+              Standard-library net/http middleware chains, context deadlines, circuit breakers, bounded body caps, graceful draining, and Prometheus labels.
+            </p>
+            <div class="tutorial-card-foot">
+              <span class="muted">14 min</span>
+              <span class="tutorial-read-link">Read →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="tutorials-footer-bar">
+          <span>Also covered: <strong>Distributed Systems, Kafka KRaft &amp; Dapr mTLS</strong></span>
+          <a href="blog/index.html" class="inline-link mono" id="tutorials-view-all">Browse all 8 guides in Blog Hub →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Full Public Repository Archive -->
     <section class="section section-ruled" id="archive">
       <div class="container">
@@ -434,7 +726,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
-      <a href="#top" class="footer-top-link">Back to top ↑</a>
+      <div class="footer-links" style="display:flex;gap:18px;align-items:center;">
+        <a href="blog/index.html" class="footer-top-link">Blog &amp; Tutorials</a>
+        <a href="#top" class="footer-top-link">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
@@ -463,6 +758,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="site-nav.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
