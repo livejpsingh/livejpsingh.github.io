@@ -374,8 +374,8 @@ const FEATURED_PROJECTS = [
 ];
 
 const PUBLIC_REPOS = [
+  { name: "hrms-portal", desc: "Enterprise HRMS portal — 12 Spring Boot 4 / Java 25 microservices, Dapr, Angular 19, Keycloak SSO, Kafka, Redis & Postgres.", lang: "Java", fork: false, pinned: true, pushed: "2026-12-15", url: "https://github.com/livejpsingh/hrms-portal" },
   { name: "BiteStream", desc: "Event-driven food delivery & dispatch backend (Java 25, Spring Boot 4.1.2, Kafka KRaft, Postgres 16, Redis 7).", lang: "Java", fork: false, pushed: "2026-12-24", url: "https://github.com/livejpsingh/BiteStream" },
-  { name: "hrms-portal", desc: "Enterprise HRMS portal — 12 Spring Boot 4 / Java 25 microservices, Dapr, Angular 19, Keycloak SSO, Kafka, Redis & Postgres.", lang: "Java", fork: false, pushed: "2026-12-15", url: "https://github.com/livejpsingh/hrms-portal" },
   { name: "security-agent", desc: "SentinelTrace — zero-dependency Node.js/TS defensive static binary triage co-worker & MCP server.", lang: "TypeScript", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/security-agent" },
   { name: "vulnMind-Ai", desc: "VulnMind AI — AI-SAST + SCA platform orchestrating Semgrep, CodeQL, Joern, Trivy & Gitleaks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/vulnMind-Ai" },
   { name: "jp-coding-agent", desc: "Stateful multi-agent inception-to-release orchestration engine with SARIF 2.1.0 & OWASP LLM Top 10 checks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/jp-coding-agent" },
@@ -739,6 +739,7 @@ function renderArchive() {
   rows = rows.slice().sort((a, b) => {
     if (sortMode === "name") return a.name.localeCompare(b.name);
     if (sortMode === "language") return a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
     return b.pushed.localeCompare(a.pushed);
   });
 
@@ -768,7 +769,12 @@ function renderArchive() {
               ${escapeHtml(r.lang)}
             </span>
           </td>
-          <td><span class="type-pill">${r.fork ? "Fork" : "Original"}</span></td>
+          <td>
+            <span class="type-pill-group">
+              ${r.pinned ? '<span class="type-pill type-pill-pinned">Top</span>' : ""}
+              <span class="type-pill">${r.fork ? "Fork" : "Original"}</span>
+            </span>
+          </td>
           <td class="num">${formatDateShort(r.pushed)}</td>
         </tr>
       `
@@ -862,6 +868,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderLanguageFootprint();
   initArchive();
   initScrollSpy();
+
+  const heroInspectBtn = $("#hero-inspect-hrms");
+  if (heroInspectBtn) {
+    heroInspectBtn.addEventListener("click", () => openDrawer(heroInspectBtn.dataset.projectId));
+  }
 
   $("#copy-email-btn").addEventListener("click", () => {
     copyText("livejpsingh@gmail.com", "Copied livejpsingh@gmail.com");
