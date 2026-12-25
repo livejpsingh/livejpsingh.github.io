@@ -16,22 +16,60 @@ const LANG_COLORS = {
   CSS: "#6E7F8D",
   CMake: "#7B6B5C",
   Shell: "#4E6E58",
-  Dockerfile: "#355C7D"
+  Dockerfile: "#355C7D",
+  "Open Policy Agent": "#566F7B"
 };
 
 const LANGUAGE_FOOTPRINT = [
-  { name: "Java", bytes: 1149646, pct: 46.3 },
-  { name: "TypeScript", bytes: 413480, pct: 16.7 },
-  { name: "Python", bytes: 315431, pct: 12.7 },
-  { name: "C", bytes: 164520, pct: 6.6 },
-  { name: "Kotlin", bytes: 140774, pct: 5.7 },
-  { name: "JavaScript", bytes: 104157, pct: 4.2 },
-  { name: "HTML", bytes: 75795, pct: 3.1 },
-  { name: "Go", bytes: 36981, pct: 1.5 },
-  { name: "Other", bytes: 81446, pct: 3.3 }
+  { name: "Java", bytes: 1264309, pct: 48.0 },
+  { name: "TypeScript", bytes: 435880, pct: 16.5 },
+  { name: "Python", bytes: 315431, pct: 12.0 },
+  { name: "C", bytes: 164520, pct: 6.2 },
+  { name: "Kotlin", bytes: 140774, pct: 5.3 },
+  { name: "JavaScript", bytes: 104157, pct: 4.0 },
+  { name: "HTML", bytes: 76111, pct: 2.9 },
+  { name: "Go", bytes: 36981, pct: 1.4 },
+  { name: "Other", bytes: 97074, pct: 3.7 }
 ];
 
 const FEATURED_PROJECTS = [
+  {
+    id: "zero-trust",
+    name: "zero-trust",
+    displayTitle: "ZeroTrust-AI Control Plane",
+    category: "security",
+    categoryLabel: "Security",
+    language: "Java",
+    year: "Dec 2026",
+    featured: true,
+    url: "https://github.com/livejpsingh/zero-trust",
+    summary:
+      "Locally runnable Zero Trust & Post-Quantum Cryptography (PQC) microservice control plane in Java 25 and Spring Boot 3.5 — combining Keycloak 26 OIDC, OPA Rego policies, JIT privileged access, Redis kill-switch auto-revocation, and PQC-signed audit trails.",
+    stack: ["Java 25", "Spring Cloud Gateway", "OPA Rego", "Keycloak 26", "Dapr mTLS", "PQC (ML-KEM/ML-DSA)", "React 19"],
+    flowTitle: "Zero Trust & PQC Enforcement Flow",
+    flow: [
+      { label: "React 19 Console + Keycloak", detail: "OIDC PKCE, Argon2id & JIT elevation" },
+      { label: "Spring Gateway + OPA PDP", detail: "Rego authz, rate limit & Redis kill switch" },
+      { label: "Dapr mTLS + ScopedValue", detail: "step-ca 24h certs & JDK 25 JEP 506" },
+      { label: "Kafka, pgvector & Auto-Revoke", detail: "ML-DSA-87 audit chain, RLS & 403 spike" }
+    ],
+    highlights: [
+      { title: "Externalized PDP & instant kill switch", body: "Spring Cloud Gateway delegates authorization to Open Policy Agent (Rego), strips spoofable identity headers, enforces sliding-window rate limits, and blocks revoked tokens via Redis (revoked:jti)." },
+      { title: "Zero standing privilege & threat response", body: "identity-governance-service drives human-approved JIT elevation synced to Keycloak with auto-expiry; risk-scoring-worker auto-revokes tokens after 5x 403 denials in 10 seconds." },
+      { title: "PQC provider & honest roadmap", body: "Implements NIST Category 5 crypto-agile components (ML-KEM-1024, ML-DSA-87, SLH-DSA-SHA2-256f, HKDF-SHA512) with a CycloneDX 1.6 cbom.json; Keycloak RS256-to-ML-DSA migration remains planned." },
+      { title: "Tamper-evident audit & isolation", body: "Streams security events over Kafka to PostgreSQL 16 + pgvector with FORCE ROW LEVEL SECURITY, HKDF/HMAC-SHA512 + ML-DSA-87 signing, Splunk HEC export, Prometheus, Grafana, and SonarQube." }
+    ],
+    languages: [
+      { name: "Java", pct: 74.9 },
+      { name: "TypeScript", pct: 14.6 },
+      { name: "PLpgSQL", pct: 3.2 },
+      { name: "CSS", pct: 2.1 },
+      { name: "Shell", pct: 1.5 },
+      { name: "PowerShell", pct: 1.5 },
+      { name: "Open Policy Agent", pct: 1.0 },
+      { name: "Other", pct: 1.1 }
+    ]
+  },
   {
     id: "hrms-portal",
     name: "hrms-portal",
@@ -40,7 +78,7 @@ const FEATURED_PROJECTS = [
     categoryLabel: "Backend & Systems",
     language: "Java",
     year: "Dec 2026",
-    featured: true,
+    featured: false,
     url: "https://github.com/livejpsingh/hrms-portal",
     summary:
       "Production-grade microservices HRMS platform designed for large-scale IT enterprises — built with 12 Spring Boot 4 / Java 25 services, Dapr, Spring Cloud Gateway, Angular 19, Keycloak SSO, Redis, Apache Kafka, and database-per-service PostgreSQL.",
@@ -374,8 +412,9 @@ const FEATURED_PROJECTS = [
 ];
 
 const PUBLIC_REPOS = [
-  { name: "hrms-portal", desc: "Enterprise HRMS portal — 12 Spring Boot 4 / Java 25 microservices, Dapr, Angular 19, Keycloak SSO, Kafka, Redis & Postgres.", lang: "Java", fork: false, pinned: true, pushed: "2026-12-15", url: "https://github.com/livejpsingh/hrms-portal" },
+  { name: "zero-trust", desc: "ZeroTrust-AI control plane — Java 25, Spring Cloud Gateway, Keycloak 26 OIDC, OPA Rego, JIT governance, Redis kill switch, PQC & audit.", lang: "Java", fork: false, pinned: true, pushed: "2026-12-25", url: "https://github.com/livejpsingh/zero-trust" },
   { name: "BiteStream", desc: "Event-driven food delivery & dispatch backend (Java 25, Spring Boot 4.1.2, Kafka KRaft, Postgres 16, Redis 7).", lang: "Java", fork: false, pushed: "2026-12-24", url: "https://github.com/livejpsingh/BiteStream" },
+  { name: "hrms-portal", desc: "Enterprise HRMS portal — 12 Spring Boot 4 / Java 25 microservices, Dapr, Angular 19, Keycloak SSO, Kafka, Redis & Postgres.", lang: "Java", fork: false, pushed: "2026-12-15", url: "https://github.com/livejpsingh/hrms-portal" },
   { name: "security-agent", desc: "SentinelTrace — zero-dependency Node.js/TS defensive static binary triage co-worker & MCP server.", lang: "TypeScript", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/security-agent" },
   { name: "vulnMind-Ai", desc: "VulnMind AI — AI-SAST + SCA platform orchestrating Semgrep, CodeQL, Joern, Trivy & Gitleaks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/vulnMind-Ai" },
   { name: "jp-coding-agent", desc: "Stateful multi-agent inception-to-release orchestration engine with SARIF 2.1.0 & OWASP LLM Top 10 checks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/jp-coding-agent" },
@@ -869,7 +908,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initArchive();
   initScrollSpy();
 
-  const heroInspectBtn = $("#hero-inspect-hrms");
+  const heroInspectBtn = $("#hero-inspect-top");
   if (heroInspectBtn) {
     heroInspectBtn.addEventListener("click", () => openDrawer(heroInspectBtn.dataset.projectId));
   }
