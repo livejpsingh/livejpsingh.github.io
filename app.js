@@ -20,18 +20,52 @@ const LANG_COLORS = {
 };
 
 const LANGUAGE_FOOTPRINT = [
-  { name: "Java", bytes: 669420, pct: 39.3 },
-  { name: "Python", bytes: 313639, pct: 18.4 },
-  { name: "C", bytes: 164520, pct: 9.7 },
-  { name: "TypeScript", bytes: 156531, pct: 9.2 },
-  { name: "Kotlin", bytes: 140774, pct: 8.3 },
-  { name: "JavaScript", bytes: 91888, pct: 5.4 },
-  { name: "HTML", bytes: 65699, pct: 3.9 },
-  { name: "Go", bytes: 36981, pct: 2.2 },
-  { name: "Other", bytes: 63352, pct: 3.7 }
+  { name: "Java", bytes: 1149646, pct: 46.3 },
+  { name: "TypeScript", bytes: 413480, pct: 16.7 },
+  { name: "Python", bytes: 315431, pct: 12.7 },
+  { name: "C", bytes: 164520, pct: 6.6 },
+  { name: "Kotlin", bytes: 140774, pct: 5.7 },
+  { name: "JavaScript", bytes: 104157, pct: 4.2 },
+  { name: "HTML", bytes: 75795, pct: 3.1 },
+  { name: "Go", bytes: 36981, pct: 1.5 },
+  { name: "Other", bytes: 81446, pct: 3.3 }
 ];
 
 const FEATURED_PROJECTS = [
+  {
+    id: "hrms-portal",
+    name: "hrms-portal",
+    displayTitle: "Enterprise HRMS Portal",
+    category: "backend",
+    categoryLabel: "Backend & Systems",
+    language: "Java",
+    year: "Dec 2026",
+    featured: true,
+    url: "https://github.com/livejpsingh/hrms-portal",
+    summary:
+      "Production-grade microservices HRMS platform designed for large-scale IT enterprises — built with 12 Spring Boot 4 / Java 25 services, Dapr, Spring Cloud Gateway, Angular 19, Keycloak SSO, Redis, Apache Kafka, and database-per-service PostgreSQL.",
+    stack: ["Java 25", "Spring Boot 4", "Dapr", "Kafka", "Angular 19", "Keycloak SSO", "PostgreSQL"],
+    flowTitle: "Microservices & Edge Architecture",
+    flow: [
+      { label: "Angular 19 SPA", detail: "Standalone signals, Tailwind CSS & SSO" },
+      { label: "Spring Cloud Gateway", detail: "JWT/SAML relay, rate limits & ingress" },
+      { label: "Dapr + 12 Services", detail: "IAM, BGV, payroll, recruitment & audit" },
+      { label: "Postgres, Redis & Kafka", detail: "DB-per-service + hrms-cache-starter" }
+    ],
+    highlights: [
+      { title: "14-module Maven platform", body: "Pairs Spring Cloud Gateway and 11 domain microservices (IAM, recruitment, BGV, onboarding, employee master, payroll, risk audit, time, notifications, cache, audit log) with shared platform and cache starters." },
+      { title: "Enterprise IAM & caching", body: "Integrates Keycloak (SAML 2.0 / OAuth 2.0 / OIDC + RBAC) with a dedicated cache management service, Redis, and reusable hrms-cache-starter library." },
+      { title: "Event-driven & observable", body: "Connects async workflows via Apache Kafka over Dapr Pub/Sub with OpenTelemetry, Prometheus, Grafana, Loki, Splunk, and SonarQube configs." },
+      { title: "Deployment & CI/CD ready", body: "Includes Docker Compose, Kubernetes Kustomize manifests, Azure configs, and GitHub Actions CI, CD, and security-scan workflows." }
+    ],
+    languages: [
+      { name: "Java", pct: 61.6 },
+      { name: "TypeScript", pct: 33.0 },
+      { name: "JavaScript", pct: 1.6 },
+      { name: "HTML", pct: 1.3 },
+      { name: "Other", pct: 2.5 }
+    ]
+  },
   {
     id: "bitestream",
     name: "BiteStream",
@@ -40,7 +74,7 @@ const FEATURED_PROJECTS = [
     categoryLabel: "Backend & Systems",
     language: "Java",
     year: "Dec 2026",
-    featured: true,
+    featured: false,
     url: "https://github.com/livejpsingh/BiteStream",
     summary:
       "Real-time event-driven food delivery and dispatch platform built with Spring Boot 4.1.2, Java 25 LTS, Apache Kafka (KRaft), PostgreSQL 16 (POJO + JSONB) with Flyway, and Redis 7 OTP handover security.",
@@ -341,6 +375,7 @@ const FEATURED_PROJECTS = [
 
 const PUBLIC_REPOS = [
   { name: "BiteStream", desc: "Event-driven food delivery & dispatch backend (Java 25, Spring Boot 4.1.2, Kafka KRaft, Postgres 16, Redis 7).", lang: "Java", fork: false, pushed: "2026-12-24", url: "https://github.com/livejpsingh/BiteStream" },
+  { name: "hrms-portal", desc: "Enterprise HRMS portal — 12 Spring Boot 4 / Java 25 microservices, Dapr, Angular 19, Keycloak SSO, Kafka, Redis & Postgres.", lang: "Java", fork: false, pushed: "2026-12-15", url: "https://github.com/livejpsingh/hrms-portal" },
   { name: "security-agent", desc: "SentinelTrace — zero-dependency Node.js/TS defensive static binary triage co-worker & MCP server.", lang: "TypeScript", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/security-agent" },
   { name: "vulnMind-Ai", desc: "VulnMind AI — AI-SAST + SCA platform orchestrating Semgrep, CodeQL, Joern, Trivy & Gitleaks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/vulnMind-Ai" },
   { name: "jp-coding-agent", desc: "Stateful multi-agent inception-to-release orchestration engine with SARIF 2.1.0 & OWASP LLM Top 10 checks.", lang: "Python", fork: false, pushed: "2026-11-28", url: "https://github.com/livejpsingh/jp-coding-agent" },
