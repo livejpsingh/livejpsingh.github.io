@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeScript &amp; Node.js Engineering Guide (Senior) — @livejpsingh</title>
+  <meta name="description" content="Senior TypeScript and Node.js 22+ guide covering branded types, exhaustive unions, bounds-checked binary parsing, zero-dependency MCP stdio servers, Angular 19 signals, and React 19 hardening." />
+  <meta property="og:title" content="TypeScript &amp; Node.js Engineering Guide (Senior) — @livejpsingh" />
+  <meta property="og:description" content="Senior TypeScript and Node.js 22+ guide covering branded types, exhaustive unions, bounds-checked binary parsing, zero-dependency MCP stdio servers, Angular 19 signals, and React 19 hardening." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B212A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F5F3EE'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" id="brand-home" aria-label="Jitendra Pratap Singh home">
+        <span class="brand-monogram">JP</span>
+        <span class="brand-handle">@livejpsingh</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#capabilities" class="nav-link" id="nav-capabilities">Focus</a>
+        <a href="../index.html#work" class="nav-link" id="nav-work">Work</a>
+        <a href="../index.html#footprint" class="nav-link" id="nav-footprint">Languages</a>
+        <a href="../index.html#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger active"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="java.html" class="nav-dropdown-item" role="menuitem" id="dd-java">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+              <a href="typescript.html" class="nav-dropdown-item active" role="menuitem" id="dd-typescript" aria-current="page">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+              <a href="python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+              <a href="c-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-c-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+              <a href="kotlin-android.html" class="nav-dropdown-item" role="menuitem" id="dd-kotlin-android">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+              <a href="go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+              <a href="security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+              <a href="distributed-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-distributed-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/livejpsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          id="header-github-cta"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../index.html#capabilities" class="mobile-nav-link">Engineering Focus</a>
+      <a href="../index.html#work" class="mobile-nav-link">Selected Work</a>
+      <a href="../index.html#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="true"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list">
+          <a href="java.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="typescript.html" class="mobile-nav-sublink active" aria-current="page"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="c-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="kotlin-android.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="distributed-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
+      <a href="../index.html#archive" class="mobile-nav-link">Repository Archive</a>
+      <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="index.html">Blog</a><span aria-hidden="true">/</span>
+            <span aria-current="page">TypeScript &amp; Node.js</span>
+          </nav>
+          <div class="article-kicker">
+            <span class="level-tag">Senior Level</span>
+            <span class="mono muted" style="font-size:0.74rem;">16.5% of @livejpsingh codebase</span>
+          </div>
+          <h1 class="article-title">TypeScript, Zero-Dep Node.js &amp; Modern SPA Engineering</h1>
+          <p class="article-lead">
+            Beyond interfaces and generics: sound type-level state modeling, defensive bounds-checked binary parsing in Node.js 22+, zero-dependency stdio JSON-RPC MCP servers, Angular 19 signals, and React 19 security boundaries.
+          </p>
+          <dl class="article-meta-bar">
+            <div class="article-meta-item"><dt>Reading Time</dt><dd>15 minutes</dd></div>
+            <div class="article-meta-item"><dt>Runtime</dt><dd>TS 5.x &middot; Node 22/24 &middot; Angular 19 &middot; React 19</dd></div>
+            <div class="article-meta-item"><dt>Updated</dt><dd>December 2026</dd></div>
+            <div class="article-meta-item"><dt>Grounded Repos</dt><dd><a href="https://github.com/livejpsingh/security-agent" target="_blank" rel="noopener noreferrer">security-agent</a>, <a href="https://github.com/livejpsingh/hrms-portal" target="_blank" rel="noopener noreferrer">hrms-portal</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#type-safety" class="toc-link">01. Branded &amp; Exhaustive Types</a></li>
+          <li><a href="#binary-safety" class="toc-link">02. Bounds-Checked Binary Parsing</a></li>
+          <li><a href="#mcp-stdio" class="toc-link">03. Zero-Dep MCP JSON-RPC Servers</a></li>
+          <li><a href="#spa-arch" class="toc-link">04. Angular 19 Signals &amp; React 19</a></li>
+          <li><a href="#checklist" class="toc-link">05. Senior Review Checklist</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <details class="mobile-toc">
+          <summary>Contents (5 sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#type-safety" class="toc-link">01. Branded &amp; Exhaustive Types</a></li>
+            <li><a href="#binary-safety" class="toc-link">02. Bounds-Checked Binary Parsing</a></li>
+            <li><a href="#mcp-stdio" class="toc-link">03. Zero-Dep MCP JSON-RPC Servers</a></li>
+            <li><a href="#spa-arch" class="toc-link">04. Angular 19 Signals &amp; React 19</a></li>
+            <li><a href="#checklist" class="toc-link">05. Senior Review Checklist</a></li>
+          </ul>
+        </details>
+
+        <section id="type-safety">
+          <span class="section-num">Section 01</span>
+          <h2>Branded Primitives, Exhaustive Unions &amp; Runtime Boundaries</h2>
+          <p>
+            TypeScript's type system is <strong>structural and erased at runtime</strong>. Two senior habits prevent entire classes of silent bugs: never trust external JSON without runtime narrowing, and brand distinct domain strings so you cannot accidentally pass a raw filename where a verified SHA-256 digest is expected.
+          </p>
+          <div class="code-block" data-lang="ts">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">TypeScript</span>
+      <span class="code-file">types.ts</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-ts">// Branded opaque types stop mixing up identical primitive shapes (e.g., SHA-256 vs CaseId)
+declare const brand: unique symbol;
+export type Brand&lt;T, Name extends string&gt; = T &amp; { readonly [brand]: Name };
+export type CaseId = Brand&lt;string, &quot;CaseId&quot;&gt;;
+export type Sha256Hex = Brand&lt;string, &quot;Sha256Hex&quot;&gt;;
+
+// Discriminated union for static binary analysis results (SentinelTrace pattern)
+export type AnalysisResult =
+  | { readonly kind: &quot;ok&quot;; readonly format: &quot;ELF&quot; | &quot;PE&quot; | &quot;MACHO&quot;; readonly sha256: Sha256Hex; readonly imports: readonly string[] }
+  | { readonly kind: &quot;unsupported&quot;; readonly magicBytes: string }
+  | { readonly kind: &quot;truncated&quot;; readonly expectedBytes: number; readonly actualBytes: number };
+
+export function assertNever(x: never): never {
+  throw new Error(`Unhandled discriminated union variant: ${JSON.stringify(x)}`);
+}
+
+export function summarize(res: AnalysisResult): string {
+  switch (res.kind) {
+    case &quot;ok&quot;:
+      return `${res.format} (${res.sha256.slice(0, 12)}) — ${res.imports.length} imports`;
+    case &quot;unsupported&quot;:
+      return `Unsupported binary header: ${res.magicBytes}`;
+    case &quot;truncated&quot;:
+      return `Corrupt/truncated artifact (${res.actualBytes}/${res.expectedBytes} bytes)`;
+    default:
+      return assertNever(res);
+  }
+}</code></pre>
+</div>
+          <div class="callout callout-pitfall">
+            <p class="callout-label">Pitfall — Type Assertions Are Compiler Bypasses</p>
+            <p>
+              Writing <code>const cfg = JSON.parse(raw) as AppConfig</code> performs zero validation. Always enable <code>noUncheckedIndexedAccess: true</code> and <code>exactOptionalPropertyTypes: true</code> in <code>tsconfig.json</code>, and narrow untrusted payloads from <code>unknown</code> through explicit type guards or schema validators.
+            </p>
+          </div>
+        </section>
+
+        <section id="binary-safety">
+          <span class="section-num">Section 02</span>
+          <h2>Safe Bounds-Checked Binary Parsing in Node.js</h2>
+          <p>
+            When building static artifact inspectors like <a href="https://github.com/livejpsingh/security-agent" target="_blank" rel="noopener noreferrer" class="inline-link">SentinelTrace (security-agent)</a>, every untrusted file header is potentially adversarial. Unchecked offsets trigger <code>ERR_OUT_OF_RANGE</code> crashes or integer-wrap bugs; malicious symlinks or path traversal strings escape the sandbox root.
+          </p>
+          <div class="code-block" data-lang="ts">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">TypeScript</span>
+      <span class="code-file">analyzers/format.ts</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-ts">// Safe bounds-checked binary header parsing (zero external native addons)
+export function sniffBinaryFormat(buf: Buffer): &quot;ELF&quot; | &quot;PE&quot; | &quot;MACHO&quot; | &quot;UNKNOWN&quot; {
+  if (buf.length &lt; 4) return &quot;UNKNOWN&quot;;
+  // ELF: 0x7F &#x27;E&#x27; &#x27;L&#x27; &#x27;F&#x27;
+  if (buf.readUInt32BE(0) === 0x7f454c46) return &quot;ELF&quot;;
+  // PE/MZ: &#x27;M&#x27; &#x27;Z&#x27; (real verification must also bounds-check e_lfanew at 0x3C)
+  if (buf.readUInt16LE(0) === 0x5a4d &amp;&amp; buf.length &gt;= 64) {
+    const peOffset = buf.readUInt32LE(0x3c);
+    if (peOffset &lt;= buf.length - 4 &amp;&amp; buf.readUInt32LE(peOffset) === 0x00004550) {
+      return &quot;PE&quot;;
+    }
+  }
+  // Mach-O 64-bit LE/BE or Fat binary
+  const magic = buf.readUInt32BE(0);
+  if (magic === 0xfeedfacf || magic === 0xcffaedfe || magic === 0xcafebabe) return &quot;MACHO&quot;;
+  return &quot;UNKNOWN&quot;;
+}</code></pre>
+</div>
+          <ul>
+            <li><strong>Never pass untrusted binary paths to a shell (<code>exec</code>).</strong> If shelling out is ever required, use <code>execFile</code> with an argument array — or parse natively with <code>Buffer</code>/<code>DataView</code>.</li>
+            <li><strong>Enforce hard file-size ceilings and read-only descriptors</strong> (<code>O_RDONLY</code>) so oversized archives cannot exhaust Node's V8 heap or trigger ReDoS during string extraction.</li>
+            <li><strong>Normalize and compare canonical paths</strong> (<code>path.resolve</code> + trailing separator check) before touching the filesystem to stop <code>../</code> traversal.</li>
+          </ul>
+        </section>
+
+        <section id="mcp-stdio">
+          <span class="section-num">Section 03</span>
+          <h2>Zero-Dependency stdio JSON-RPC &amp; MCP Servers</h2>
+          <p>
+            Eliminating unnecessary npm runtime dependencies sharply shrinks supply-chain exposure — especially on security tooling. Modern Node.js (v22.18+ / v24+) natively ships TypeScript stripping, <code>node:crypto</code>, <code>node:test</code>, <code>fetch</code>, and <code>node:readline</code>.
+          </p>
+          <div class="code-block" data-lang="ts">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">TypeScript</span>
+      <span class="code-file">mcp/stdio.ts</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-ts">// Zero-dependency stdio JSON-RPC framing — stdout carries ONLY protocol messages.
+// Send all diagnostic logs to stderr so MCP clients never choke on non-JSON frames.
+import { createInterface } from &quot;node:readline&quot;;
+
+interface JsonRpcRequest {
+  jsonrpc: &quot;2.0&quot;;
+  id?: string | number | null;
+  method: string;
+  params?: Record&lt;string, unknown&gt;;
+}
+
+const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
+rl.on(&quot;line&quot;, async (line) =&gt; {
+  if (!line.trim()) return;
+  let req: JsonRpcRequest;
+  try {
+    req = JSON.parse(line) as JsonRpcRequest;
+  } catch {
+    process.stdout.write(JSON.stringify({ jsonrpc: &quot;2.0&quot;, id: null, error: { code: -32700, message: &quot;Parse error&quot; } }) + &quot;\n&quot;);
+    return;
+  }
+  try {
+    const result = await dispatchMethod(req.method, req.params ?? {});
+    if (req.id !== undefined) {
+      process.stdout.write(JSON.stringify({ jsonrpc: &quot;2.0&quot;, id: req.id, result }) + &quot;\n&quot;);
+    }
+  } catch (err) {
+    process.stderr.write(`[mcp] ${err instanceof Error ? err.message : String(err)}\n`);
+    process.stdout.write(JSON.stringify({ jsonrpc: &quot;2.0&quot;, id: req.id ?? null, error: { code: -32603, message: &quot;Internal error&quot; } }) + &quot;\n&quot;);
+  }
+});</code></pre>
+</div>
+          <div class="callout callout-evidence">
+            <p class="callout-label">Repository Evidence — security-agent</p>
+            <p>
+              <code>SentinelTrace</code> runs with zero runtime dependencies across PE/ELF/Mach-O analyzers, append-only audit logs under <code>.sentinel-trace/</code>, and a stdio JSON-RPC MCP server — keeping the trust boundary small and auditable.
+            </p>
+          </div>
+        </section>
+
+        <section id="spa-arch">
+          <span class="section-num">Section 04</span>
+          <h2>Angular 19 Signals &amp; React 19 Production Discipline</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>Concern</th><th>Angular 19 (hrms-portal / BiteStream)</th><th>React 19 (zero-trust Console)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Fine-Grained State</td><td>Signals (<code>signal</code>, <code>computed</code>, <code>effect</code>) cut Zone.js change-detection overhead</td><td>Colocate state, memoize expensive derived views only when profiled</td></tr>
+                <tr><td>Async Race Conditions</td><td>Use RxJS <code>switchMap</code> for search/typeahead so stale responses cancel</td><td>Pass <code>AbortController.signal</code> inside effects/data loaders</td></tr>
+                <tr><td>Auth Token Storage</td><td>OIDC Authorization Code + PKCE; prefer HttpOnly SameSite cookies over <code>localStorage</code></td><td>Never trust UI role flags for authorization — enforce strictly in API/OPA</td></tr>
+                <tr><td>XSS &amp; Rendering</td><td>Rely on template sanitization; treat <code>bypassSecurityTrust*</code> as security review items</td><td>Avoid <code>dangerouslySetInnerHTML</code>; pair strict CSP with nonce/hash headers</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="checklist">
+          <span class="section-num">Section 05</span>
+          <h2>Senior TypeScript Review Checklist</h2>
+          <ul class="checklist">
+            <li><label class="checklist-label"><input type="checkbox" id="chk-ts-1" /><span><code>strict</code>, <code>noUncheckedIndexedAccess</code>, and <code>noImplicitOverride</code> are enabled in <code>tsconfig.json</code>.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-ts-2" /><span>All external JSON, CLI args, and IPC payloads enter as <code>unknown</code> and are validated before use.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-ts-3" /><span>Discriminated unions enforce exhaustiveness via <code>assertNever</code>; no silent <code>default</code> swallowing new cases.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-ts-4" /><span>stdio MCP servers never write logs to <code>stdout</code> (strictly <code>stderr</code>).</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-ts-5" /><span>Binary parsers verify buffer lengths before every offset read and cap allocation sizes.</span></label></li>
+          </ul>
+        </section>
+
+        <nav class="article-pagination" aria-label="Guide navigation">
+  <a href="java.html" class="page-nav-card prev">
+    <span class="page-nav-dir">← Previous guide</span>
+    <span class="page-nav-title">Java 25 &amp; JVM Internals</span>
+    <span class="page-nav-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+  </a>
+  <a href="python.html" class="page-nav-card next">
+    <span class="page-nav-dir">Next guide →</span>
+    <span class="page-nav-title">Python, AI Agents &amp; Lakehouse</span>
+    <span class="page-nav-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+  </a>
+</nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="index.html" class="footer-top-link">All Tutorials</a>
+        <a href="../index.html" class="footer-top-link">Portfolio Home</a>
+        <a href="#main-content" class="footer-top-link">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../site-nav.js"></script>
+  <script src="../blog.js"></script>
+</body>
+</html>

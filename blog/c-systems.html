@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C17 Systems &amp; Concurrent Storage Guide (Senior) — @livejpsingh</title>
+  <meta name="description" content="Senior C17 systems engineering tutorial covering cache-line-aligned lock striping, two-tier deadlock-free resizing, slab allocators, Castagnoli CRC32C AOF recovery, async-signal safety, and ThreadSanitizer." />
+  <meta property="og:title" content="C17 Systems &amp; Concurrent Storage Guide (Senior) — @livejpsingh" />
+  <meta property="og:description" content="Senior C17 systems engineering tutorial covering cache-line-aligned lock striping, two-tier deadlock-free resizing, slab allocators, Castagnoli CRC32C AOF recovery, async-signal safety, and ThreadSanitizer." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B212A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F5F3EE'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" id="brand-home" aria-label="Jitendra Pratap Singh home">
+        <span class="brand-monogram">JP</span>
+        <span class="brand-handle">@livejpsingh</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#capabilities" class="nav-link" id="nav-capabilities">Focus</a>
+        <a href="../index.html#work" class="nav-link" id="nav-work">Work</a>
+        <a href="../index.html#footprint" class="nav-link" id="nav-footprint">Languages</a>
+        <a href="../index.html#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger active"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="java.html" class="nav-dropdown-item" role="menuitem" id="dd-java">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+              <a href="typescript.html" class="nav-dropdown-item" role="menuitem" id="dd-typescript">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+              <a href="python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+              <a href="c-systems.html" class="nav-dropdown-item active" role="menuitem" id="dd-c-systems" aria-current="page">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+              <a href="kotlin-android.html" class="nav-dropdown-item" role="menuitem" id="dd-kotlin-android">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+              <a href="go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+              <a href="security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+              <a href="distributed-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-distributed-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/livejpsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          id="header-github-cta"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../index.html#capabilities" class="mobile-nav-link">Engineering Focus</a>
+      <a href="../index.html#work" class="mobile-nav-link">Selected Work</a>
+      <a href="../index.html#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="true"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list">
+          <a href="java.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="typescript.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="c-systems.html" class="mobile-nav-sublink active" aria-current="page"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="kotlin-android.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="distributed-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
+      <a href="../index.html#archive" class="mobile-nav-link">Repository Archive</a>
+      <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="index.html">Blog</a><span aria-hidden="true">/</span>
+            <span aria-current="page">C17 Systems</span>
+          </nav>
+          <div class="article-kicker">
+            <span class="level-tag">Senior Level</span>
+            <span class="mono muted" style="font-size:0.74rem;">6.2% of @livejpsingh codebase</span>
+          </div>
+          <h1 class="article-title">C17 Systems Programming &amp; Concurrent Storage Internals</h1>
+          <p class="article-lead">
+            Design patterns extracted directly from <a href="https://github.com/livejpsingh/cstored" target="_blank" rel="noopener noreferrer" class="inline-link">cstored</a>: cache-line-aligned 64-way lock striping, deadlock-free hash-table resizing, slab allocators with state cookies, Castagnoli CRC32C AOF crash recovery, async-signal-safe telemetry, and sanitizer-verified C17.
+          </p>
+          <dl class="article-meta-bar">
+            <div class="article-meta-item"><dt>Reading Time</dt><dd>16 minutes</dd></div>
+            <div class="article-meta-item"><dt>Standard</dt><dd>ISO C17 &middot; POSIX pthreads &middot; CMake</dd></div>
+            <div class="article-meta-item"><dt>Updated</dt><dd>December 2026</dd></div>
+            <div class="article-meta-item"><dt>Grounded Repo</dt><dd><a href="https://github.com/livejpsingh/cstored" target="_blank" rel="noopener noreferrer">cstored</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#striping" class="toc-link">01. Lock Striping &amp; False Sharing</a></li>
+          <li><a href="#slab" class="toc-link">02. Slab Allocators &amp; Deep-Copy Reads</a></li>
+          <li><a href="#aof" class="toc-link">03. Binary AOF &amp; CRC32C Recovery</a></li>
+          <li><a href="#signals" class="toc-link">04. Async-Signal-Safe SIGUSR1</a></li>
+          <li><a href="#sanitizers" class="toc-link">05. TSan, ASan &amp; UBSan Gates</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <details class="mobile-toc">
+          <summary>Contents (5 sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#striping" class="toc-link">01. Lock Striping &amp; False Sharing</a></li>
+            <li><a href="#slab" class="toc-link">02. Slab Allocators &amp; Deep-Copy Reads</a></li>
+            <li><a href="#aof" class="toc-link">03. Binary AOF &amp; CRC32C Recovery</a></li>
+            <li><a href="#signals" class="toc-link">04. Async-Signal-Safe SIGUSR1</a></li>
+            <li><a href="#sanitizers" class="toc-link">05. TSan, ASan &amp; UBSan Gates</a></li>
+          </ul>
+        </details>
+
+        <section id="striping">
+          <span class="section-num">Section 01</span>
+          <h2>64-Way Lock Striping &amp; Eliminating False Sharing</h2>
+          <p>
+            A single global mutex collapses multi-core throughput under contention. Sharding a hash table into 64 independent lock stripes removes most contention — <em>unless</em> adjacent <code>pthread_mutex_t</code> structs share the same 64-byte CPU cache line, causing cores to invalidate each other's L1 cache on every lock acquire (<strong>false sharing</strong>).
+          </p>
+          <div class="code-block" data-lang="c">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">C17</span>
+      <span class="code-file">include/kvs/concurrent_ht.h</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-c">#include &lt;pthread.h&gt;
+#include &lt;stdalign.h&gt;
+#include &lt;stdint.h&gt;
+
+#define KVS_STRIPE_COUNT 64u
+#define KVS_CACHE_LINE   64u
+
+// Pad each stripe mutex to a full 64-byte cache line so adjacent threads
+// mutating different stripes never bounce the same L1/L2 cache line (false sharing).
+typedef struct {
+    alignas(KVS_CACHE_LINE) pthread_mutex_t lock;
+    uint8_t _pad[KVS_CACHE_LINE - (sizeof(pthread_mutex_t) % KVS_CACHE_LINE)];
+} kvs_stripe_t;
+
+_Static_assert(sizeof(kvs_stripe_t) % KVS_CACHE_LINE == 0,
+               &quot;stripe must align cleanly to cache line boundary&quot;);
+
+// Deadlock-free two-tier resize protocol:
+//   Normal ops:  rdlock(&amp;resize_rwlock) -&gt; lock(&amp;stripes[hash &amp; 63])
+//   Resize op:   wrlock(&amp;resize_rwlock) -&gt; lock stripes in strict ascending order 0..63
+void kvs_lock_all_stripes(kvs_stripe_t stripes[KVS_STRIPE_COUNT]) {
+    for (size_t i = 0; i &lt; KVS_STRIPE_COUNT; i++) {
+        pthread_mutex_lock(&amp;stripes[i].lock);
+    }
+}</code></pre>
+</div>
+          <p>
+            The two-tier resize protocol guarantees zero deadlocks mathematically: readers and writers acquire the resize <code>rwlock</code> in shared mode and touch only one stripe; the resizer acquires it exclusively and walks stripes in strict ascending order <code>0..63</code> — creating a strict total lock ordering with no cycles.
+          </p>
+        </section>
+
+        <section id="slab">
+          <span class="section-num">Section 02</span>
+          <h2>Custom Slab Allocators &amp; Deep-Copy-on-Read Safety</h2>
+          <ul>
+            <li><strong>Why a slab allocator?</strong> General-purpose <code>malloc</code> suffers fragmentation and lock contention under millions of fixed-size KV nodes. Pre-carved slabs recycle slots in O(1) via intrusive freelists.</li>
+            <li><strong>In-band 64-bit state cookies</strong> stamped inside block headers catch double-frees and corrupt pointers immediately in debug/test runs rather than silently scrambling adjacent memory.</li>
+            <li><strong>Deep-copy-on-read beats returning borrowed pointers:</strong> handing a caller a raw pointer into an internal bucket races with concurrent updates/evictions the moment the stripe mutex unlocks. Copy out under the lock (or use epoch/RCU reclamation).</li>
+          </ul>
+        </section>
+
+        <section id="aof">
+          <span class="section-num">Section 03</span>
+          <h2>Binary Append-Only Framing &amp; Castagnoli CRC32C Recovery</h2>
+          <p>
+            Text logs are slow to parse and ambiguous across binary values. Framing every mutation in a fixed 24-byte header verified by <code>_Static_assert</code> plus a <strong>Castagnoli CRC32C</strong> checksum (hardware-accelerated on x86 SSE4.2 and ARMv8) makes crash recovery deterministic.
+          </p>
+          <div class="code-block" data-lang="c">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">C17</span>
+      <span class="code-file">include/kvs/aof.h</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-c">// 24-byte framed binary AOF header (cstored/include/kvs/aof.h pattern)
+// Recovering after SIGKILL/power loss simply scans frame-by-frame, verifies
+// Castagnoli CRC32C, and ftruncate()s the tail at the first partial/corrupt frame.
+typedef struct {
+    uint32_t magic;      // 0x4B565341 (&quot;KVSA&quot;)
+    uint8_t  op;         // 1 = SET, 2 = DEL
+    uint8_t  flags;      // reserved (0)
+    uint16_t version;    // schema version for forward checks
+    uint32_t key_len;
+    uint32_t val_len;
+    uint32_t crc32c;     // Castagnoli CRC over header (zeroed crc field) + key + value
+    uint32_t reserved;
+} kvs_aof_frame_hdr_t;
+
+_Static_assert(sizeof(kvs_aof_frame_hdr_t) == 24,
+               &quot;AOF frame header must remain exactly 24 bytes&quot;);</code></pre>
+</div>
+          <div class="callout callout-evidence">
+            <p class="callout-label">Repository Evidence — cstored</p>
+            <p>
+              <a href="https://github.com/livejpsingh/cstored" target="_blank" rel="noopener noreferrer" class="inline-link">cstored</a> enforces exact frame sizing across <code>aof.h</code>, <code>crc32c.h</code>, <code>slab.h</code>, and <code>concurrent_ht.h</code>, auto-truncating partial tail writes left behind by abrupt crashes before serving traffic.
+            </p>
+          </div>
+        </section>
+
+        <section id="signals">
+          <span class="section-num">Section 04</span>
+          <h2>Async-Signal-Safe SIGUSR1 Telemetry</h2>
+          <div class="callout callout-pitfall">
+            <p class="callout-label">Classic Production Bug — Calling printf() or malloc() Inside a Signal Handler</p>
+            <p>
+              POSIX forbids non-async-signal-safe functions inside handlers because the signal can interrupt a thread already holding <code>malloc</code>'s or <code>stdio</code>'s internal lock — causing an instant self-deadlock. Instead, flip a <code>volatile sig_atomic_t</code> flag (or write 1 byte to a self-pipe) and dump telemetry safely from a dedicated worker thread.
+            </p>
+          </div>
+        </section>
+
+        <section id="sanitizers">
+          <span class="section-num">Section 05</span>
+          <h2>Sanitizer Verification in CI (TSan, ASan, UBSan)</h2>
+          <p>
+            Never ship concurrent C17 relying on manual code review alone. Run separate <strong>ThreadSanitizer</strong> (data races/lock-order inversions) and <strong>ASan + UBSan</strong> (buffer overflows, use-after-free, signed overflow, misaligned loads) builds on every PR:
+          </p>
+          <div class="code-block" data-lang="bash">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Shell</span>
+      <span class="code-file">ci-sanitizers.sh</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Build &amp; verify race-free concurrency and memory safety in CI
+cmake -B build-tsan -DCMAKE_C_STANDARD=17 -DCMAKE_C_FLAGS=&quot;-fsanitize=thread -g -O1 -fno-omit-frame-pointer&quot;
+cmake --build build-tsan &amp;&amp; ctest --test-dir build-tsan --output-on-failure
+
+cmake -B build-asan -DCMAKE_C_STANDARD=17 -DCMAKE_C_FLAGS=&quot;-fsanitize=address,undefined -g -O1 -fno-omit-frame-pointer&quot;
+cmake --build build-asan &amp;&amp; ctest --test-dir build-asan --output-on-failure</code></pre>
+</div>
+          <ul class="checklist">
+            <li><label class="checklist-label"><input type="checkbox" id="chk-c-1" /><span>Hot lock arrays use <code>alignas(64)</code> padding verified via <code>_Static_assert</code>.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-c-2" /><span>All multi-lock acquisitions follow a strict documented lock hierarchy.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-c-3" /><span>Signal handlers only touch <code>volatile sig_atomic_t</code> or async-signal-safe syscalls like <code>write()</code>.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-c-4" /><span>CI passes both TSan and ASan/UBSan test suites under parallel load.</span></label></li>
+          </ul>
+        </section>
+
+        <nav class="article-pagination" aria-label="Guide navigation">
+  <a href="python.html" class="page-nav-card prev">
+    <span class="page-nav-dir">← Previous guide</span>
+    <span class="page-nav-title">Python, AI Agents &amp; Lakehouse</span>
+    <span class="page-nav-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+  </a>
+  <a href="kotlin-android.html" class="page-nav-card next">
+    <span class="page-nav-dir">Next guide →</span>
+    <span class="page-nav-title">Kotlin &amp; Jetpack Compose</span>
+    <span class="page-nav-sub">Coroutines, StateFlow UDF, offline caching</span>
+  </a>
+</nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="index.html" class="footer-top-link">All Tutorials</a>
+        <a href="../index.html" class="footer-top-link">Portfolio Home</a>
+        <a href="#main-content" class="footer-top-link">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../site-nav.js"></script>
+  <script src="../blog.js"></script>
+</body>
+</html>

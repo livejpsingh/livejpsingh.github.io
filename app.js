@@ -831,7 +831,7 @@ function initArchive() {
    Active Section Scroll Spy & Copy Helper
    ========================================================================== */
 function initScrollSpy() {
-  const navLinks = $$(".nav-link");
+  const navLinks = $$("a.nav-link");
   const sections = navLinks
     .map((link) => {
       const id = link.getAttribute("href");
@@ -870,6 +870,10 @@ function initScrollSpy() {
 }
 
 function copyText(text, successMsg) {
+  if (window.JPSite && window.JPSite.copyText) {
+    window.JPSite.copyText(text, successMsg);
+    return;
+  }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(
       () => showToast(successMsg),
@@ -900,8 +904,10 @@ function fallbackCopy(text, successMsg) {
    Boot
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
-  initMobileMenu();
+  if (!window.JPSite) {
+    initTheme();
+    initMobileMenu();
+  }
   initFilters();
   initDrawer();
   renderLanguageFootprint();

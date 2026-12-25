@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotlin &amp; Jetpack Compose Guide (Senior) — @livejpsingh</title>
+  <meta name="description" content="Senior Kotlin and Android Jetpack Compose guide covering structured coroutines, StateFlow UDF, single-flight idempotency, two-tier offline DataStore caching, manual DI, and R8 release hardening." />
+  <meta property="og:title" content="Kotlin &amp; Jetpack Compose Guide (Senior) — @livejpsingh" />
+  <meta property="og:description" content="Senior Kotlin and Android Jetpack Compose guide covering structured coroutines, StateFlow UDF, single-flight idempotency, two-tier offline DataStore caching, manual DI, and R8 release hardening." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B212A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F5F3EE'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" id="brand-home" aria-label="Jitendra Pratap Singh home">
+        <span class="brand-monogram">JP</span>
+        <span class="brand-handle">@livejpsingh</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#capabilities" class="nav-link" id="nav-capabilities">Focus</a>
+        <a href="../index.html#work" class="nav-link" id="nav-work">Work</a>
+        <a href="../index.html#footprint" class="nav-link" id="nav-footprint">Languages</a>
+        <a href="../index.html#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger active"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="java.html" class="nav-dropdown-item" role="menuitem" id="dd-java">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+              <a href="typescript.html" class="nav-dropdown-item" role="menuitem" id="dd-typescript">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+              <a href="python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+              <a href="c-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-c-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+              <a href="kotlin-android.html" class="nav-dropdown-item active" role="menuitem" id="dd-kotlin-android" aria-current="page">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+              <a href="go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+              <a href="security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+              <a href="distributed-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-distributed-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/livejpsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          id="header-github-cta"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../index.html#capabilities" class="mobile-nav-link">Engineering Focus</a>
+      <a href="../index.html#work" class="mobile-nav-link">Selected Work</a>
+      <a href="../index.html#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="true"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list">
+          <a href="java.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="typescript.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="c-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="kotlin-android.html" class="mobile-nav-sublink active" aria-current="page"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="distributed-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
+      <a href="../index.html#archive" class="mobile-nav-link">Repository Archive</a>
+      <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="index.html">Blog</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Kotlin &amp; Compose</span>
+          </nav>
+          <div class="article-kicker">
+            <span class="level-tag">Senior Level</span>
+            <span class="mono muted" style="font-size:0.74rem;">5.3% of @livejpsingh codebase</span>
+          </div>
+          <h1 class="article-title">Production Kotlin &amp; Jetpack Compose Architecture</h1>
+          <p class="article-lead">
+            Senior Android engineering grounded in <a href="https://github.com/livejpsingh/vastra-compose-ecommerce" target="_blank" rel="noopener noreferrer" class="inline-link">Vastra Android</a>: structured coroutine cancellation, single-flight idempotent checkout, Compose recomposition stability, manual DI vs reflection startup overhead, two-tier offline DataStore caching, and R8 release hardening.
+          </p>
+          <dl class="article-meta-bar">
+            <div class="article-meta-item"><dt>Reading Time</dt><dd>14 minutes</dd></div>
+            <div class="article-meta-item"><dt>Stack</dt><dd>Kotlin &middot; Jetpack Compose &middot; Material 3 &middot; R8</dd></div>
+            <div class="article-meta-item"><dt>Updated</dt><dd>December 2026</dd></div>
+            <div class="article-meta-item"><dt>Grounded Repo</dt><dd><a href="https://github.com/livejpsingh/vastra-compose-ecommerce" target="_blank" rel="noopener noreferrer">vastra-compose-ecommerce</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#udf" class="toc-link">01. StateFlow UDF &amp; Single-Flight Safety</a></li>
+          <li><a href="#recomposition" class="toc-link">02. Compose Stability &amp; Performance</a></li>
+          <li><a href="#offline" class="toc-link">03. Two-Tier Offline Caching</a></li>
+          <li><a href="#di-security" class="toc-link">04. Manual DI, R8 &amp; Privacy Hardening</a></li>
+          <li><a href="#checklist" class="toc-link">05. Senior Review Checklist</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <details class="mobile-toc">
+          <summary>Contents (5 sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#udf" class="toc-link">01. StateFlow UDF &amp; Single-Flight Safety</a></li>
+            <li><a href="#recomposition" class="toc-link">02. Compose Stability &amp; Performance</a></li>
+            <li><a href="#offline" class="toc-link">03. Two-Tier Offline Caching</a></li>
+            <li><a href="#di-security" class="toc-link">04. Manual DI, R8 &amp; Privacy Hardening</a></li>
+            <li><a href="#checklist" class="toc-link">05. Senior Review Checklist</a></li>
+          </ul>
+        </details>
+
+        <section id="udf">
+          <span class="section-num">Section 01</span>
+          <h2>Structured Concurrency, StateFlow UDF &amp; Single-Flight Checkout</h2>
+          <p>
+            One of the most frequent production bugs in mobile coroutines is writing <code>catch (e: Exception)</code> and silently swallowing <code>CancellationException</code>, breaking structured cancellation when a user leaves a screen. Always rethrow <code>CancellationException</code> and guard irreversible mutations (payments/orders) with an atomic single-flight gate plus a server-checked idempotency key.
+          </p>
+          <div class="code-block" data-lang="kotlin">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Kotlin</span>
+      <span class="code-file">CheckoutViewModel.kt</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-kotlin">// Immutable UI state snapshot + single-flight guard against double-tap duplicate orders
+@Immutable
+data class CheckoutUiState(
+    val items: List&lt;CartItem&gt; = emptyList(),
+    val isSubmitting: Boolean = false,
+    val errorMessage: String? = null,
+    val confirmedOrderId: String? = null
+)
+
+class CheckoutViewModel(private val repo: OrderRepository) : ViewModel() {
+    private val _state = MutableStateFlow(CheckoutUiState())
+    val state: StateFlow&lt;CheckoutUiState&gt; = _state.asStateFlow()
+
+    private val submitInFlight = AtomicBoolean(false)
+
+    fun placeOrder(idempotencyKey: String) {
+        if (!submitInFlight.compareAndSet(false, true)) return // drops duplicate rapid taps
+        viewModelScope.launch {
+            _state.update { it.copy(isSubmitting = true, errorMessage = null) }
+            try {
+                val orderId = repo.submitOrder(idempotencyKey, _state.value.items)
+                _state.update { it.copy(isSubmitting = false, confirmedOrderId = orderId) }
+            } catch (ce: CancellationException) {
+                throw ce // NEVER swallow coroutine cancellation
+            } catch (e: IOException) {
+                _state.update { it.copy(isSubmitting = false, errorMessage = &quot;Offline — please retry.&quot;) }
+            } finally {
+                submitInFlight.set(false)
+            }
+        }
+    }
+}</code></pre>
+</div>
+        </section>
+
+        <section id="recomposition">
+          <span class="section-num">Section 02</span>
+          <h2>Jetpack Compose Recomposition Stability</h2>
+          <ul>
+            <li><strong>Collect flows lifecycle-safely</strong> with <code>collectAsStateWithLifecycle()</code> so backgrounded screens stop draining battery and network connections.</li>
+            <li><strong>Read state as late as possible:</strong> pass lambdas (<code>() -&gt; Float</code>) into layout/draw modifiers for rapidly changing scroll offsets instead of triggering full tree recomposition on every frame.</li>
+            <li><strong>Stable keys in <code>LazyColumn</code>/<code>LazyGrid</code>:</strong> always provide stable domain IDs in <code>key = &#123; it.id &#125;</code> so Compose preserves item state and animations across list diffs.</li>
+          </ul>
+        </section>
+
+        <section id="offline">
+          <span class="section-num">Section 03</span>
+          <h2>Two-Tier Offline-First Caching Strategy</h2>
+          <p>
+            Mobile networks drop constantly on elevators and cellular handoffs. Explicitly modeling <code>Fresh</code> vs. <code>CachedFallback</code> vs. <code>Unavailable</code> lets the UI render immediately with a subtle stale-data notice instead of blank error screens.
+          </p>
+          <div class="code-block" data-lang="kotlin">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Kotlin</span>
+      <span class="code-file">CatalogRepository.kt</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-kotlin">// Two-tier offline-first read pattern (vastra-compose-ecommerce):
+// L1 memory -&gt; Retrofit/OkHttp network -&gt; L2 persistent DataStore JSON fallback
+suspend fun loadCatalog(forceRefresh: Boolean): CatalogResult {
+    if (!forceRefresh) memoryCache?.let { return CatalogResult.Fresh(it) }
+    return try {
+        val remote = api.fetchProducts() // OkHttp 20s connect/read timeout
+        memoryCache = remote
+        dataStore.writeProductsJson(remote)
+        CatalogResult.Fresh(remote)
+    } catch (ce: CancellationException) {
+        throw ce
+    } catch (e: Exception) {
+        val stale = dataStore.readProductsJson()
+            ?: return CatalogResult.Unavailable(e.message ?: &quot;Network error&quot;)
+        memoryCache = stale
+        CatalogResult.CachedFallback(stale)
+    }
+}</code></pre>
+</div>
+        </section>
+
+        <section id="di-security">
+          <span class="section-num">Section 04</span>
+          <h2>Manual DI, R8 Shrinking &amp; Release Hardening</h2>
+          <p>
+            In <a href="https://github.com/livejpsingh/vastra-compose-ecommerce" target="_blank" rel="noopener noreferrer" class="inline-link">vastra-compose-ecommerce</a>, a manual <code>AppContainer</code> provides explicit compile-time dependency wiring with zero annotation-processing bloat or reflection startup penalty. On release builds:
+          </p>
+          <ul>
+            <li>Enable <strong>R8 full-mode shrinking/obfuscation</strong> with tight ProGuard keep rules restricted solely to serialized DTOs.</li>
+            <li>Set <code>android:usesCleartextTraffic="false"</code> in the network security config to block accidental HTTP downgrades.</li>
+            <li>Configure <code>dataExtractionRules</code> / backup exclusions so cached PII and order payloads never leak to unencrypted cloud backups.</li>
+          </ul>
+        </section>
+
+        <section id="checklist">
+          <span class="section-num">Section 05</span>
+          <h2>Senior Android Review Checklist</h2>
+          <ul class="checklist">
+            <li><label class="checklist-label"><input type="checkbox" id="chk-kt-1" /><span>No <code>catch (Exception)</code> block swallows <code>CancellationException</code>.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-kt-2" /><span>Mutating actions (checkout, submits) use single-flight guards + idempotency keys.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-kt-3" /><span><code>LazyColumn</code> items declare stable unique keys and collect StateFlow with lifecycle awareness.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-kt-4" /><span>Release builds enable R8 shrinking, disable cleartext HTTP, and exclude PII caches from OS backup.</span></label></li>
+          </ul>
+        </section>
+
+        <nav class="article-pagination" aria-label="Guide navigation">
+  <a href="c-systems.html" class="page-nav-card prev">
+    <span class="page-nav-dir">← Previous guide</span>
+    <span class="page-nav-title">C17 Systems &amp; Storage</span>
+    <span class="page-nav-sub">Lock striping, slab allocator, CRC32C AOF</span>
+  </a>
+  <a href="go.html" class="page-nav-card next">
+    <span class="page-nav-dir">Next guide →</span>
+    <span class="page-nav-title">Go &amp; API Gateways</span>
+    <span class="page-nav-sub">net/http proxies, breakers, rate limits</span>
+  </a>
+</nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="index.html" class="footer-top-link">All Tutorials</a>
+        <a href="../index.html" class="footer-top-link">Portfolio Home</a>
+        <a href="#main-content" class="footer-top-link">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../site-nav.js"></script>
+  <script src="../blog.js"></script>
+</body>
+</html>

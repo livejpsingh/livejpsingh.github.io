@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed Systems &amp; Kafka KRaft Guide (Staff) — @livejpsingh</title>
+  <meta name="description" content="Staff-level distributed systems guide grounded in hrms-portal, BiteStream, and zero-trust: DB-per-service trade-offs, Kafka KRaft partitioning and DLQs, Dapr mTLS, Redis stampedes, and OpenTelemetry." />
+  <meta property="og:title" content="Distributed Systems &amp; Kafka KRaft Guide (Staff) — @livejpsingh" />
+  <meta property="og:description" content="Staff-level distributed systems guide grounded in hrms-portal, BiteStream, and zero-trust: DB-per-service trade-offs, Kafka KRaft partitioning and DLQs, Dapr mTLS, Redis stampedes, and OpenTelemetry." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B212A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F5F3EE'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" id="brand-home" aria-label="Jitendra Pratap Singh home">
+        <span class="brand-monogram">JP</span>
+        <span class="brand-handle">@livejpsingh</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#capabilities" class="nav-link" id="nav-capabilities">Focus</a>
+        <a href="../index.html#work" class="nav-link" id="nav-work">Work</a>
+        <a href="../index.html#footprint" class="nav-link" id="nav-footprint">Languages</a>
+        <a href="../index.html#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger active"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="java.html" class="nav-dropdown-item" role="menuitem" id="dd-java">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+              <a href="typescript.html" class="nav-dropdown-item" role="menuitem" id="dd-typescript">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+              <a href="python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+              <a href="c-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-c-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+              <a href="kotlin-android.html" class="nav-dropdown-item" role="menuitem" id="dd-kotlin-android">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+              <a href="go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+              <a href="security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+              <a href="distributed-systems.html" class="nav-dropdown-item active" role="menuitem" id="dd-distributed-systems" aria-current="page">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/livejpsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          id="header-github-cta"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../index.html#capabilities" class="mobile-nav-link">Engineering Focus</a>
+      <a href="../index.html#work" class="mobile-nav-link">Selected Work</a>
+      <a href="../index.html#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="true"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list">
+          <a href="java.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="typescript.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="c-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="kotlin-android.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="distributed-systems.html" class="mobile-nav-sublink active" aria-current="page"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
+      <a href="../index.html#archive" class="mobile-nav-link">Repository Archive</a>
+      <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span>
+            <a href="index.html">Blog</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Distributed Systems &amp; Kafka</span>
+          </nav>
+          <div class="article-kicker">
+            <span class="level-tag">Staff Level</span>
+            <span class="mono muted" style="font-size:0.74rem;">Microservices, Messaging &amp; Observability</span>
+          </div>
+          <h1 class="article-title">Distributed Systems, Kafka KRaft &amp; Microservices Architecture</h1>
+          <p class="article-lead">
+            Hard-won production patterns across <a href="https://github.com/livejpsingh/hrms-portal" target="_blank" rel="noopener noreferrer" class="inline-link">Enterprise HRMS Portal</a> (12 services + Dapr), <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer" class="inline-link">BiteStream</a> (Kafka KRaft + Redis 7), and <a href="https://github.com/livejpsingh/zero-trust" target="_blank" rel="noopener noreferrer" class="inline-link">zero-trust</a>: service boundaries, ordering keys, mTLS sidecars, cache stampedes, and OpenTelemetry tracing.
+          </p>
+          <dl class="article-meta-bar">
+            <div class="article-meta-item"><dt>Reading Time</dt><dd>19 minutes</dd></div>
+            <div class="article-meta-item"><dt>Stack</dt><dd>Kafka KRaft &middot; Dapr &middot; Redis 7 &middot; Postgres &middot; OTel</dd></div>
+            <div class="article-meta-item"><dt>Updated</dt><dd>December 2026</dd></div>
+            <div class="article-meta-item"><dt>Grounded Repos</dt><dd><a href="https://github.com/livejpsingh/hrms-portal" target="_blank" rel="noopener noreferrer">hrms-portal</a>, <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer">BiteStream</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#boundaries" class="toc-link">01. Service Boundaries &amp; DB-per-Service</a></li>
+          <li><a href="#kafka" class="toc-link">02. Kafka KRaft Partitioning &amp; DLQs</a></li>
+          <li><a href="#mtls" class="toc-link">03. Dapr Sidecars &amp; Short-Lived mTLS</a></li>
+          <li><a href="#redis" class="toc-link">04. Redis Cache Stampedes &amp; OTP TTLs</a></li>
+          <li><a href="#observability" class="toc-link">05. Distributed Tracing &amp; Alerting</a></li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <details class="mobile-toc">
+          <summary>Contents (5 sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#boundaries" class="toc-link">01. Service Boundaries &amp; DB-per-Service</a></li>
+            <li><a href="#kafka" class="toc-link">02. Kafka KRaft Partitioning &amp; DLQs</a></li>
+            <li><a href="#mtls" class="toc-link">03. Dapr Sidecars &amp; Short-Lived mTLS</a></li>
+            <li><a href="#redis" class="toc-link">04. Redis Cache Stampedes &amp; OTP TTLs</a></li>
+            <li><a href="#observability" class="toc-link">05. Distributed Tracing &amp; Alerting</a></li>
+          </ul>
+        </details>
+
+        <section id="boundaries">
+          <span class="section-num">Section 01</span>
+          <h2>Database-per-Service Trade-Offs (Never Build a Distributed Monolith)</h2>
+          <p>
+            Splitting code into 12 repositories while sharing one database schema gives you the operational cost of microservices with the coupling of a monolith. In <a href="https://github.com/livejpsingh/hrms-portal" target="_blank" rel="noopener noreferrer" class="inline-link">hrms-portal</a>, domain services (IAM, recruitment, BGV, onboarding, payroll, audit) own private schemas and communicate strictly over APIs or Kafka events via Dapr Pub/Sub.
+          </p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>Pattern</th><th>Consistency</th><th>Failure Mode / Cost</th><th>Best Use Case</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sync REST/gRPC</td><td>Immediate</td><td>Cascading timeouts, tight temporal coupling</td><td>Read queries, auth checks, strict validation</td></tr>
+                <tr><td>Kafka + Outbox</td><td>Eventual</td><td>Requires idempotent consumers &amp; reconciliation</td><td>Order dispatch, notifications, audit streams</td></tr>
+                <tr><td>Orchestrated Saga</td><td>Eventual + Compensations</td><td>Complex rollback logic for non-idempotent steps</td><td>Multi-service onboarding, payments/refunds</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="kafka">
+          <span class="section-num">Section 02</span>
+          <h2>Apache Kafka (KRaft): Partition Keys, Rebalance &amp; Poison Pills</h2>
+          <ul>
+            <li><strong>KRaft eliminates ZooKeeper:</strong> single-consensus metadata plane cuts ops complexity, speeds controller failover, and simplifies local Docker parity.</li>
+            <li><strong>Choose partition keys for ordering, not uniform randomness:</strong> partitioning <code>food.orders.placed</code> by <code>order_id</code> or <code>restaurant_id</code> keeps lifecycle transitions ordered inside one partition — while avoiding hot-key skew from low-cardinality keys like <code>country</code>.</li>
+            <li><strong>Max consumer throughput is bounded by partition count:</strong> adding 20 consumers to a 6-partition topic leaves 14 replicas completely idle.</li>
+            <li><strong>Retry topics + Dead Letter Queues (DLQ):</strong> never block a partition indefinitely retrying a malformed payload. After bounded exponential backoff, emit to a DLQ with original key, offset, topic, and error header so healthy events keep flowing.</li>
+          </ul>
+        </section>
+
+        <section id="mtls">
+          <span class="section-num">Section 03</span>
+          <h2>Dapr Sidecars, mTLS &amp; Short-Lived Workload Certificates</h2>
+          <p>
+            Static shared API secrets between internal services inevitably leak in logs, dashboards, or stale container images. In <code>zero-trust</code>, workload-to-workload traffic traverses <strong>Dapr sidecars with mutual TLS (mTLS)</strong> backed by <strong>step-ca 24-hour rotating certificates</strong> — shrinking the blast radius of a compromised pod automatically.
+          </p>
+        </section>
+
+        <section id="redis">
+          <span class="section-num">Section 04</span>
+          <h2>Redis 7 Caching: Stampede Prevention &amp; Security TTLs</h2>
+          <div class="arch-strip" aria-label="Cache protection patterns">
+            <div class="arch-node"><span class="arch-node-num">01</span><strong>TTL Jitter</strong><span>Add ±10% random skew</span></div>
+            <div class="arch-node"><span class="arch-node-num">02</span><strong>Single-Flight</strong><span>Coalesce cold-miss rebuilds</span></div>
+            <div class="arch-node"><span class="arch-node-num">03</span><strong>Negative Cache</strong><span>Cache missing IDs briefly</span></div>
+            <div class="arch-node"><span class="arch-node-num">04</span><strong>Scoped Native TTL</strong><span>15m pickup / 30m delivery OTP</span></div>
+          </div>
+          <p>
+            In <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer" class="inline-link">BiteStream</a>, Redis isn't just a read accelerator — it enforces ephemeral two-step handover security using native key expiry (15-min pickup OTP, 30-min delivery OTP) with atomic consumption (<code>GETDEL</code>) so intercepted codes cannot be replayed after handover.
+          </p>
+        </section>
+
+        <section id="observability">
+          <span class="section-num">Section 05</span>
+          <h2>OpenTelemetry Propagation &amp; SLO-Driven Alerting</h2>
+          <ul>
+            <li><strong>Propagate W3C <code>traceparent</code> headers across HTTP <em>and</em> Kafka headers</strong> so a single user click traces seamlessly through gateway → domain service → broker → consumer → DB.</li>
+            <li><strong>Alert on symptom burn rates (latency/error SLOs)</strong> rather than noisy CPU spikes that wake engineers up with zero user impact.</li>
+            <li><strong>Correlate structured JSON logs</strong> (Loki / Splunk) with <code>trace_id</code>, <code>span_id</code>, and anonymized <code>tenant_id</code> — never log bearer tokens, OTP codes, or raw PII.</li>
+          </ul>
+          <ul class="checklist">
+            <li><label class="checklist-label"><input type="checkbox" id="chk-dist-1" /><span>Every async Kafka consumer handles duplicate deliveries idempotently and routes poison pills to a DLQ.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-dist-2" /><span>Service-to-service traffic uses mTLS with automated certificate rotation rather than static shared keys.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-dist-3" /><span>Redis TTLs include jitter and OTP/revocation keys use atomic single-use ops (<code>GETDEL</code>).</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-dist-4" /><span>W3C <code>traceparent</code> flows continuously across HTTP, Dapr, and Kafka headers without logging secrets.</span></label></li>
+          </ul>
+        </section>
+
+        {pagination("security", None)}
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="index.html" class="footer-top-link">All Tutorials</a>
+        <a href="../index.html" class="footer-top-link">Portfolio Home</a>
+        <a href="#main-content" class="footer-top-link">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../site-nav.js"></script>
+  <script src="../blog.js"></script>
+</body>
+</html>

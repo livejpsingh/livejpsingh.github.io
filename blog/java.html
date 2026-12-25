@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java 25 &amp; JVM Engineering Guide (Senior / Staff) — @livejpsingh</title>
+  <meta name="description" content="Deep, production-grade Java 25 and JVM tutorial covering JMM, Virtual Threads, JEP 491, ScopedValue (JEP 506), generational ZGC, Spring Boot 4 transaction boundaries, Kafka outbox idempotency, and JFR profiling." />
+  <meta property="og:title" content="Java 25 &amp; JVM Engineering Guide (Senior / Staff) — @livejpsingh" />
+  <meta property="og:description" content="Deep, production-grade Java 25 and JVM tutorial covering JMM, Virtual Threads, JEP 491, ScopedValue (JEP 506), generational ZGC, Spring Boot 4 transaction boundaries, Kafka outbox idempotency, and JFR profiling." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B212A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23F5F3EE'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" id="brand-home" aria-label="Jitendra Pratap Singh home">
+        <span class="brand-monogram">JP</span>
+        <span class="brand-handle">@livejpsingh</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#capabilities" class="nav-link" id="nav-capabilities">Focus</a>
+        <a href="../index.html#work" class="nav-link" id="nav-work">Work</a>
+        <a href="../index.html#footprint" class="nav-link" id="nav-footprint">Languages</a>
+        <a href="../index.html#archive" class="nav-link" id="nav-archive">Archive</a>
+
+        <div class="nav-dropdown" id="nav-blog-dropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger active"
+            id="nav-blog-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-blog-panel"
+          >
+            <span>Blog</span>
+            <svg class="nav-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"></path>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-panel" id="nav-blog-panel" role="menu" aria-label="Skill tutorial tracks" hidden>
+            <div class="nav-dropdown-header">
+              <span>Engineering Tutorials</span>
+              <span>Senior / Staff</span>
+            </div>
+            <div class="nav-dropdown-grid">
+              <a href="java.html" class="nav-dropdown-item active" role="menuitem" id="dd-java" aria-current="page">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#B54826"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Java 25 &amp; JVM Internals</span>
+                    <span class="nav-dropdown-item-sub">JMM, Loom, ScopedValue, ZGC, Spring Boot 4</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">48%</span>
+              </a>
+              <a href="typescript.html" class="nav-dropdown-item" role="menuitem" id="dd-typescript">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#3E6B89"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">TypeScript &amp; Node.js</span>
+                    <span class="nav-dropdown-item-sub">Type-level design, zero-dep MCP, Angular 19</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">16.5%</span>
+              </a>
+              <a href="python.html" class="nav-dropdown-item" role="menuitem" id="dd-python">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2A485C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Python, AI Agents &amp; Lakehouse</span>
+                    <span class="nav-dropdown-item-sub">SARIF, PySpark + DuckDB, Delta Lake, MLflow</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">12%</span>
+              </a>
+              <a href="c-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-c-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#5A6572"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">C17 Systems &amp; Storage</span>
+                    <span class="nav-dropdown-item-sub">Lock striping, slab allocator, CRC32C AOF</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">6.2%</span>
+              </a>
+              <a href="kotlin-android.html" class="nav-dropdown-item" role="menuitem" id="dd-kotlin-android">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#7C5A3C"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Kotlin &amp; Jetpack Compose</span>
+                    <span class="nav-dropdown-item-sub">Coroutines, StateFlow UDF, offline caching</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">5.3%</span>
+              </a>
+              <a href="go.html" class="nav-dropdown-item" role="menuitem" id="dd-go">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#2E746E"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Go &amp; API Gateways</span>
+                    <span class="nav-dropdown-item-sub">net/http proxies, breakers, rate limits</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">1.4%</span>
+              </a>
+              <a href="security.html" class="nav-dropdown-item" role="menuitem" id="dd-security">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#8C3B2B"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Zero Trust, PQC &amp; AppSec</span>
+                    <span class="nav-dropdown-item-sub">OPA Rego, ML-KEM/ML-DSA, RLS, AI-SAST</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+              <a href="distributed-systems.html" class="nav-dropdown-item" role="menuitem" id="dd-distributed-systems">
+                <span class="nav-dropdown-item-main">
+                  <span class="lang-dot" style="background:#455A64"></span>
+                  <span class="nav-dropdown-item-copy">
+                    <span class="nav-dropdown-item-title">Distributed Systems &amp; Kafka</span>
+                    <span class="nav-dropdown-item-sub">KRaft, Dapr mTLS, outbox, Redis stampedes</span>
+                  </span>
+                </span>
+                <span class="nav-dropdown-badge">Track</span>
+              </a>
+            </div>
+            <div class="nav-dropdown-footer">
+              <a href="index.html" class="nav-dropdown-footer-link" role="menuitem" id="dd-all">
+                <span>Browse all 8 tutorial guides</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/livejpsingh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-github-link"
+          id="header-github-cta"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="../index.html#capabilities" class="mobile-nav-link">Engineering Focus</a>
+      <a href="../index.html#work" class="mobile-nav-link">Selected Work</a>
+      <a href="../index.html#footprint" class="mobile-nav-link">Language Footprint</a>
+      <div class="mobile-nav-group">
+        <button
+          type="button"
+          class="mobile-nav-accordion"
+          id="mobile-blog-toggle"
+          aria-expanded="true"
+          aria-controls="mobile-blog-list"
+        >
+          <span>Blog &amp; Skill Tutorials</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div class="mobile-nav-sublist" id="mobile-blog-list">
+          <a href="java.html" class="mobile-nav-sublink active" aria-current="page"><span class="lang-dot" style="background:#B54826"></span>Java 25 &amp; JVM Internals</a>
+          <a href="typescript.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#3E6B89"></span>TypeScript &amp; Node.js</a>
+          <a href="python.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2A485C"></span>Python, AI Agents &amp; Lakehouse</a>
+          <a href="c-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#5A6572"></span>C17 Systems &amp; Storage</a>
+          <a href="kotlin-android.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#7C5A3C"></span>Kotlin &amp; Jetpack Compose</a>
+          <a href="go.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#2E746E"></span>Go &amp; API Gateways</a>
+          <a href="security.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#8C3B2B"></span>Zero Trust, PQC &amp; AppSec</a>
+          <a href="distributed-systems.html" class="mobile-nav-sublink"><span class="lang-dot" style="background:#455A64"></span>Distributed Systems &amp; Kafka</a>
+          <a href="index.html" class="mobile-nav-sublink mobile-nav-sublink-all">View all tutorials →</a>
+        </div>
+      </div>
+      <a href="../index.html#archive" class="mobile-nav-link">Repository Archive</a>
+      <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+      <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">GitHub Profile ↗</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Java 25 &amp; JVM</span>
+          </nav>
+
+          <div class="article-kicker">
+            <span class="level-tag">Senior / Staff Level</span>
+            <span class="mono muted" style="font-size:0.74rem;">Core Skill &middot; 48.0% of @livejpsingh codebase</span>
+          </div>
+
+          <h1 class="article-title">Java 25 &amp; JVM Engineering: Production Depth Beyond Syntax</h1>
+          <p class="article-lead">
+            A staff-level mental model for engineers shipping latency-sensitive, concurrent, and security-critical Java services. Covers data-oriented type invariants, JMM happens-before guarantees, Loom virtual thread pinning rules, ScopedValue (JEP 506), generational ZGC tuning, Spring Boot 3.5 / 4 transaction boundaries, Kafka outbox reliability, and JFR diagnostics.
+          </p>
+
+          <dl class="article-meta-bar">
+            <div class="article-meta-item">
+              <dt>Reading Time</dt>
+              <dd>28 minutes</dd>
+            </div>
+            <div class="article-meta-item">
+              <dt>Prerequisites</dt>
+              <dd>3+ yrs production Java / Spring</dd>
+            </div>
+            <div class="article-meta-item">
+              <dt>Updated</dt>
+              <dd>December 2026</dd>
+            </div>
+            <div class="article-meta-item">
+              <dt>Grounded Repos</dt>
+              <dd>
+                <a href="https://github.com/livejpsingh/zero-trust" target="_blank" rel="noopener noreferrer">zero-trust</a>,
+                <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer">BiteStream</a>,
+                <a href="https://github.com/livejpsingh/ai-session-vault" target="_blank" rel="noopener noreferrer">ai-session-vault</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#modeling" class="toc-link">01. Data-Oriented Type Modeling</a></li>
+          <li><a href="#jmm" class="toc-link">02. JMM &amp; Lock-Free Visibility</a></li>
+          <li><a href="#loom" class="toc-link">03. Virtual Threads &amp; Pinning</a></li>
+          <li><a href="#scoped-value" class="toc-link">04. ScopedValue (JEP 506)</a></li>
+          <li><a href="#gc-tuning" class="toc-link">05. GC, ZGC &amp; Container Flags</a></li>
+          <li><a href="#spring-boundaries" class="toc-link">06. Spring Boot 4 Boundaries</a></li>
+          <li><a href="#kafka-outbox" class="toc-link">07. Outbox &amp; Kafka Idempotency</a></li>
+          <li><a href="#diagnostics" class="toc-link">08. JFR &amp; Production Profiling</a></li>
+          <li><a href="#checklist" class="toc-link">09. Senior Code-Review Checklist</a></li>
+        </ul>
+
+        <div class="toc-repo-box">
+          <p class="toc-heading">Related Repositories</p>
+          <div class="toc-repo-links">
+            <a href="https://github.com/livejpsingh/zero-trust" target="_blank" rel="noopener noreferrer" class="toc-repo-link"><span>zero-trust</span><span>↗</span></a>
+            <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer" class="toc-repo-link"><span>BiteStream</span><span>↗</span></a>
+            <a href="https://github.com/livejpsingh/hrms-portal" target="_blank" rel="noopener noreferrer" class="toc-repo-link"><span>hrms-portal</span><span>↗</span></a>
+            <a href="https://github.com/livejpsingh/ai-session-vault" target="_blank" rel="noopener noreferrer" class="toc-repo-link"><span>ai-session-vault</span><span>↗</span></a>
+          </div>
+        </div>
+      </aside>
+
+      <article class="prose">
+        <details class="mobile-toc">
+          <summary>Contents (9 sections)</summary>
+          <ul class="toc-list">
+            <li><a href="#modeling" class="toc-link">01. Data-Oriented Type Modeling</a></li>
+            <li><a href="#jmm" class="toc-link">02. JMM &amp; Lock-Free Visibility</a></li>
+            <li><a href="#loom" class="toc-link">03. Virtual Threads &amp; Pinning</a></li>
+            <li><a href="#scoped-value" class="toc-link">04. ScopedValue (JEP 506)</a></li>
+            <li><a href="#gc-tuning" class="toc-link">05. GC, ZGC &amp; Container Flags</a></li>
+            <li><a href="#spring-boundaries" class="toc-link">06. Spring Boot 4 Boundaries</a></li>
+            <li><a href="#kafka-outbox" class="toc-link">07. Outbox &amp; Kafka Idempotency</a></li>
+            <li><a href="#diagnostics" class="toc-link">08. JFR &amp; Production Profiling</a></li>
+            <li><a href="#checklist" class="toc-link">09. Senior Code-Review Checklist</a></li>
+          </ul>
+        </details>
+
+        <section id="modeling">
+          <span class="section-num">Section 01</span>
+          <h2>Data-Oriented Type Modeling &amp; Invariant Design</h2>
+          <p>
+            Senior Java engineers stop modeling business states as mutable POJOs riddled with nullable fields (<code>if (error != null &amp;&amp; status == PENDING &amp;&amp; token != null)</code>). Instead, modern Java 25 separates <strong>behavior</strong> from <strong>immutable algebraic state</strong> using <code>record</code>, <code>sealed interface</code>, and exhaustive pattern-matching <code>switch</code> expressions.
+          </p>
+          <p>
+            The payoff is compile-time enforcement: invalid states become unrepresentable, and adding a new policy outcome breaks the build at every call site that must handle it rather than failing silently in production.
+          </p>
+
+          <div class="code-block" data-lang="java">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Java 25</span>
+      <span class="code-file">AuthDecision.java</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-java">public sealed interface AuthDecision
+        permits AuthDecision.Allow, AuthDecision.Deny, AuthDecision.RequireStepUp {
+
+    record Allow(String principalId, Set&lt;String&gt; scopes, Instant expiresAt)
+            implements AuthDecision {
+        public Allow {
+            // Compact canonical constructor enforces invariants at the boundary
+            Objects.requireNonNull(principalId, &quot;principalId must not be null&quot;);
+            scopes = Set.copyOf(scopes); // defensive immutable copy
+        }
+    }
+
+    record Deny(Reason reason, String policyRuleId) implements AuthDecision {}
+    record RequireStepUp(String acrLevel, Duration ttl) implements AuthDecision {}
+
+    enum Reason { TOKEN_REVOKED, OPA_POLICY_REJECTED, RATE_LIMITED, MISSING_SCOPE }
+}
+
+// Exhaustive switch: adding a new subtype fails compilation — never silently falls through.
+public int toHttpStatus(AuthDecision decision) {
+    return switch (decision) {
+        case AuthDecision.Allow ignored -&gt; 200;
+        case AuthDecision.RequireStepUp ignored -&gt; 401;
+        case AuthDecision.Deny(var reason, var ignored) -&gt; switch (reason) {
+            case RATE_LIMITED -&gt; 429;
+            case TOKEN_REVOKED -&gt; 401;
+            case OPA_POLICY_REJECTED, MISSING_SCOPE -&gt; 403;
+        };
+    };
+}</code></pre>
+</div>
+
+          <div class="callout callout-pitfall">
+            <p class="callout-label">Production Pitfall — Never add a default branch on sealed switches</p>
+            <p>
+              Adding <code>default -&gt; 500</code> defeats exhaustiveness checking. Six months later, another engineer adds <code>AuthDecision.Quarantined</code> to the <code>permits</code> clause and the compiler stays silent — routing a security event down a generic fallback path. Omit <code>default</code> so the compiler forces an explicit decision.
+            </p>
+          </div>
+
+          <h3>Entity vs. DTO vs. Record Boundaries</h3>
+          <ul>
+            <li><strong>Never expose JPA <code>@Entity</code> classes to controllers or JSON serializers.</strong> Lazy proxies trigger N+1 queries during Jackson serialization, expose internal columns, and leak persistence lifecycle annotations into domain logic.</li>
+            <li><strong>Validate invariants inside compact constructors</strong> of records at the edge so downstream services operate on trusted value types (e.g., non-empty tenant ID, defensively copied immutable <code>Set.copyOf(...)</code>).</li>
+            <li><strong>Avoid shallow wrappers around collections without immutability guarantees.</strong> A <code>record</code> is only shallowly immutable; passing a mutable <code>ArrayList</code> or <code>HashMap</code> breaks thread safety and <code>equals/hashCode</code> stability inside caches.</li>
+          </ul>
+        </section>
+
+        <section id="jmm">
+          <span class="section-num">Section 02</span>
+          <h2>Java Memory Model (JMM), Visibility &amp; Lock-Free Discipline</h2>
+          <p>
+            Most senior-level concurrency bugs in Java are not deadlocks — they are <strong>visibility and reordering bugs</strong> that pass every unit test on an x86 laptop (strong TSO memory model) and explode under ARM64 Graviton instances or peak JIT optimization (weakly ordered stores/loads).
+          </p>
+          <p>
+            The JMM is defined entirely around <strong>happens-before edges</strong>:
+          </p>
+          <ul>
+            <li><strong>Program order</strong> within a single thread.</li>
+            <li><strong>Monitor unlock → subsequent lock</strong> on the same monitor.</li>
+            <li><strong><code>volatile</code> write → subsequent read</strong> of the same variable (and all prior writes become visible transitively).</li>
+            <li><strong>Thread start → first action</strong> in the started thread; <strong>last action → successful <code>join()</code></strong>.</li>
+            <li><strong><code>final</code> field freeze semantics</strong>: guaranteed visible after constructor finishes <em>only</em> if <code>this</code> does not escape during construction (never register listeners or start threads inside constructors).</li>
+          </ul>
+
+          <div class="code-block" data-lang="java">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Java 25</span>
+      <span class="code-file">PolicySnapshotHolder.java</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-java">// Classic broken DCL without volatile lets a reader observe a partially constructed object
+// because allocation, constructor writes, and reference publication may reorder.
+public final class PolicySnapshotHolder {
+    private static final VarHandle SNAPSHOT;
+
+    static {
+        try {
+            SNAPSHOT = MethodHandles.lookup()
+                .findVarHandle(PolicySnapshotHolder.class, &quot;snapshot&quot;, PolicySnapshot.class);
+        } catch (ReflectiveOperationException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
+    private PolicySnapshot snapshot; // mutated via release/acquire semantics
+
+    public void publish(PolicySnapshot next) {
+        Objects.requireNonNull(next);
+        // Guarantees all writes inside `next` become visible before the reference swap.
+        SNAPSHOT.setRelease(this, next);
+    }
+
+    public PolicySnapshot current() {
+        // Pairs with setRelease — avoids full StoreLoad fence cost of volatile writes.
+        return (PolicySnapshot) SNAPSHOT.getAcquire(this);
+    }
+}</code></pre>
+</div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Primitive</th>
+                  <th>Memory Ordering</th>
+                  <th>When to Reach For It</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>volatile</code></td>
+                  <td>Sequential consistency (full fence on write)</td>
+                  <td>Simple flags, hot-swapped immutable snapshots on low-write paths.</td>
+                </tr>
+                <tr>
+                  <td><code>VarHandle</code> (acq/rel)</td>
+                  <td>Acquire/Release (cheaper on ARM64)</td>
+                  <td>High-throughput SPSC/MPSC queues, lock-free state machines, ring buffers.</td>
+                </tr>
+                <tr>
+                  <td><code>LongAdder</code></td>
+                  <td>Striped cells (eventual sum)</td>
+                  <td>Hot metrics counters under heavy contention — eliminates CAS ping-pong vs <code>AtomicLong</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>ReentrantLock</code></td>
+                  <td>Full mutual exclusion + fairness option</td>
+                  <td>Multi-field invariants, <code>tryLock(timeout)</code>, condition variables, virtual-thread-safe blocking.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="loom">
+          <span class="section-num">Section 03</span>
+          <h2>Virtual Threads, Carrier Pinning &amp; Structured Concurrency</h2>
+          <p>
+            Virtual threads (Project Loom) decouple logical concurrency from OS threads: the JVM mounts a virtual thread onto a ForkJoinPool <strong>carrier thread</strong>, and unmounts its stack chunk onto the heap when it hits a blocking JDK I/O call. That lets you write direct, debuggable imperative code instead of reactive callback pyramids.
+          </p>
+          <p>
+            <strong>The JDK 25 difference matters:</strong> in JDK 21, entering a <code>synchronized</code> block/method and blocking inside it <em>pinned</em> the virtual thread to its OS carrier thread, starving the entire carrier pool. With <strong>JEP 491</strong> (delivered in JDK 24 and present in JDK 25), the JVM unmounts virtual threads blocked inside <code>synchronized</code> blocks — <strong>though native/FFI frames still pin carriers.</strong>
+          </p>
+
+          <div class="arch-strip" aria-label="Virtual thread execution model">
+            <div class="arch-node">
+              <span class="arch-node-num">01</span>
+              <strong>100k+ Virtual Threads</strong>
+              <span>Heap-allocated stack chunks</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node-num">02</span>
+              <strong>ForkJoin Carrier Pool</strong>
+              <span>~Runtime.availableProcessors()</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node-num">03</span>
+              <strong>Park on Blocking I/O</strong>
+              <span>Socket/Lock yields carrier</span>
+            </div>
+            <div class="arch-node">
+              <span class="arch-node-num">04</span>
+              <strong>Bulkhead Required</strong>
+              <span>Cap DB/RPC concurrency</span>
+            </div>
+          </div>
+
+          <div class="code-block" data-lang="java">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Java 25</span>
+      <span class="code-file">OrderEnrichmentService.java</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-java">// Bulkhead downstream connection pools — virtual threads scale I/O concurrency,
+// NOT PostgreSQL max_connections or upstream rate limits.
+private static final Semaphore DB_BULKHEAD = new Semaphore(32);
+
+public OrderEnrichment enrichOrder(String orderId) throws InterruptedException {
+    try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
+        Subtask&lt;Pricing&gt; pricingTask = scope.fork(() -&gt; fetchPricing(orderId));
+        Subtask&lt;Inventory&gt; inventoryTask = scope.fork(() -&gt; {
+            DB_BULKHEAD.acquire();
+            try {
+                return queryInventory(orderId);
+            } finally {
+                DB_BULKHEAD.release();
+            }
+        });
+
+        scope.joinUntil(Instant.now().plusMillis(450));
+        scope.throwIfFailed(); // cancels sibling subtasks immediately on first failure
+
+        return new OrderEnrichment(pricingTask.get(), inventoryTask.get());
+    } catch (TimeoutException | ExecutionException e) {
+        throw new DownstreamTimeoutException(&quot;Order enrichment exceeded 450ms SLA&quot;, e);
+    }
+}</code></pre>
+</div>
+
+          <div class="callout callout-pitfall">
+            <p class="callout-label">Common Senior-Level Mistake — Never Pool Virtual Threads</p>
+            <p>
+              Creating an <code>Executors.newFixedThreadPool(200, virtualFactory)</code> treats cheap tasks like expensive OS threads. Spawn one virtual thread per task, and apply backpressure to scarce downstream resources (PostgreSQL HikariCP pools, Redis connections, third-party APIs) using a <code>Semaphore</code> or rate limiter instead.
+            </p>
+          </div>
+        </section>
+
+        <section id="scoped-value">
+          <span class="section-num">Section 04</span>
+          <h2>ScopedValue (JEP 506) vs. ThreadLocal in Cloud Services</h2>
+          <p>
+            <code>ThreadLocal</code> was designed for small, long-lived thread pools. On virtual threads (where millions of ephemeral threads are created per hour), <code>ThreadLocal</code> causes three serious production pathologies: <strong>unbounded memory retention</strong> (mutated maps live for the thread's lifetime), <strong>silent context leaks</strong> if <code>remove()</code> is skipped on an exception path, and <strong>expensive deep copies</strong> with <code>InheritableThreadLocal</code>.
+          </p>
+          <p>
+            <strong><code>ScopedValue</code> (JEP 506 in JDK 25)</strong> binds an immutable value strictly to the dynamic lifetime of a call block. When the block returns or throws, the binding vanishes automatically. Child tasks forked via <code>StructuredTaskScope</code> share the immutable reference with near-zero memory overhead.
+          </p>
+
+          <div class="code-block" data-lang="java">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Java 25</span>
+      <span class="code-file">RequestSecurityContext.java</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-java">public final class RequestSecurityContext {
+    // Immutable per dynamic scope: automatically cleaned up when run() exits,
+    // inherited cleanly by StructuredTaskScope forks without leaking across threads.
+    public static final ScopedValue&lt;SecurityEnvelope&gt; CURRENT = ScopedValue.newInstance();
+
+    public record SecurityEnvelope(
+        String traceId,
+        String subjectId,
+        String tenantId,
+        Set&lt;String&gt; roles
+    ) {
+        public SecurityEnvelope {
+            roles = Set.copyOf(roles);
+        }
+    }
+}
+
+// Binding at the filter / ingress boundary (zero ThreadLocal.remove() footguns)
+ScopedValue.where(RequestSecurityContext.CURRENT, envelope)
+    .call(() -&gt; dispatchToDomainService(request));</code></pre>
+</div>
+
+          <div class="callout callout-evidence">
+            <p class="callout-label">Repository Evidence — zero-trust</p>
+            <p>
+              In <a href="https://github.com/livejpsingh/zero-trust" target="_blank" rel="noopener noreferrer" class="inline-link">livejpsingh/zero-trust</a>, JDK 25 <code>ScopedValue</code> propagates verified tenant/principal identity across downstream authorization and audit flows without relying on mutable <code>ThreadLocal</code> state that could bleed across pooled or concurrent executions.
+            </p>
+          </div>
+        </section>
+
+        <section id="gc-tuning">
+          <span class="section-num">Section 05</span>
+          <h2>Garbage Collection, Escape Analysis &amp; Container JVM Flags</h2>
+          <p>
+            Tuning GC before inspecting allocation rate is guesswork. Under the hood, HotSpot allocates objects in lock-free <strong>TLABs (Thread-Local Allocation Buffers)</strong>, and JIT escape analysis scalar-replaces non-escaping temporary objects right onto the stack or registers. Most GC crises come from <em>medium-lived objects</em> promoted to Old Gen (oversized HTTP response DTOs, unbounded caches, eager <code>StringBuilder</code> concatenations in hot loops) — not short-lived garbage.
+          </p>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Collector</th>
+                  <th>Pause Profile</th>
+                  <th>Throughput / Memory Trade-off</th>
+                  <th>Best Fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>G1GC (default)</td>
+                  <td>10–150 ms predictable target</td>
+                  <td>High throughput, low CPU overhead, handles 2–32 GiB cleanly</td>
+                  <td>General Spring Boot APIs, batch + mixed OLTP</td>
+                </tr>
+                <tr>
+                  <td>Generational ZGC</td>
+                  <td>Sub-millisecond (&lt;1 ms)</td>
+                  <td>Slightly more CPU/RAM headroom needed for colored pointers &amp; barriers</td>
+                  <td>Gateways, trading/dispatch SLAs, p99 &lt; 20 ms</td>
+                </tr>
+                <tr>
+                  <td>ParallelGC</td>
+                  <td>Stop-the-world (hundreds of ms)</td>
+                  <td>Maximum raw throughput, lowest metadata cost</td>
+                  <td>Offline ETL, Kafka replay workers, CI jobs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block" data-lang="bash">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Shell</span>
+      <span class="code-file">production-entrypoint.sh</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Latency-sensitive microservice (p99 &lt; 25ms, 4-16 GiB heap, JDK 25)
+java -XX:+UseZGC \
+     -XX:+AlwaysPreTouch \
+     -XX:InitialRAMPercentage=70.0 \
+     -XX:MaxRAMPercentage=70.0 \
+     -XX:SoftMaxHeapSize=10g \
+     -XX:+HeapDumpOnOutOfMemoryError \
+     -XX:HeapDumpPath=/var/dumps/ \
+     -Xlog:gc*,safepoint:file=/var/log/gc.log:time,uptime,level,tags:filecount=5,filesize=20m \
+     -XX:StartFlightRecording=disk=true,maxsize=512m,maxage=6h,dumponexit=true,filename=/var/log/app.jfr \
+     -jar service.jar</code></pre>
+</div>
+
+          <p>
+            <strong>Why <code>MaxRAMPercentage=70.0</code> instead of 90%?</strong> The JVM consumes significant <em>off-heap</em> memory: Metaspace, code cache, thread stacks (1 MB default virtual reservation per platform thread), direct <code>ByteBuffer</code>s (Netty/Kafka!), and GC metadata. Capping heap at ~70% leaves room so the Linux cgroup OOM killer doesn't terminate the container silently with exit code <code>137</code>.
+          </p>
+        </section>
+
+        <section id="spring-boundaries">
+          <span class="section-num">Section 06</span>
+          <h2>Spring Boot 3.5 / 4 Internals, Proxies &amp; Transaction Boundaries</h2>
+          <p>
+            Spring's ergonomics hide dynamic AOP proxies that trip up even experienced teams under load:
+          </p>
+          <ul>
+            <li><strong>Self-invocation bypasses <code>@Transactional</code>, <code>@Async</code>, and <code>@Cacheable</code>.</strong> Calling <code>this.innerMethod()</code> invokes the target instance directly, skipping the proxy interceptor. Extract the inner boundary into a separate collaborator bean instead of injecting <code>self</code>.</li>
+            <li><strong><code>@Transactional</code> silently rolls back ONLY on unchecked exceptions</strong> (<code>RuntimeException</code> / <code>Error</code>) unless <code>rollbackFor = Exception.class</code> is explicit.</li>
+            <li><strong>Never hold a DB connection across remote I/O.</strong> With a default HikariCP pool of 10 connections, a single slow upstream HTTP call (3 s timeout) inside <code>@Transactional</code> saturates the entire service at just <strong>3.3 requests/sec</strong>.</li>
+            <li><strong>Reactive vs. Servlet separation:</strong> Spring Cloud Gateway runs on Reactor Netty (non-blocking). Putting a blocking JDBC lookup or <code>Thread.sleep</code> inside a Gateway <code>GlobalFilter</code> halts the entire event loop. Strip spoofable identity headers (e.g., <code>X-User-Id</code>, <code>X-Tenant-Id</code>) at ingress before forwarding, as implemented in <code>zero-trust</code>.</li>
+            <li><strong>Hybrid POJO + JSONB persistence:</strong> When payloads evolve rapidly (like order line-items and metadata in <a href="https://github.com/livejpsingh/BiteStream" target="_blank" rel="noopener noreferrer" class="inline-link">BiteStream</a>), store queryable keys in typed SQL columns (indexed) and semi-structured details in PostgreSQL <code>JSONB</code> with GIN indexes — avoiding brittle EAV schemas.</li>
+          </ul>
+        </section>
+
+        <section id="kafka-outbox">
+          <span class="section-num">Section 07</span>
+          <h2>Transactional Outbox, Kafka Idempotency &amp; Cache Safety</h2>
+          <p>
+            Writing to PostgreSQL and calling <code>kafkaTemplate.send()</code> inside the same request creates a classic <strong>dual-write inconsistency</strong>: either the DB commits and the broker crashes (lost event), or Kafka publishes and the DB rolls back (phantom event). The production-grade fix is the <strong>Transactional Outbox</strong> pattern.
+          </p>
+
+          <div class="code-block" data-lang="java">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Java 25</span>
+      <span class="code-file">OrderPlacementService.java</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-java">@Service
+public class OrderPlacementService {
+    private final OrderRepository orders;
+    private final OutboxRepository outbox;
+    private final ObjectMapper mapper;
+
+    // Keep @Transactional strictly around local DB writes.
+    // NEVER invoke KafkaTemplate.send().get() or remote HTTP calls inside this method.
+    @Transactional
+    public OrderResponse placeOrder(PlaceOrderCommand cmd, String idempotencyKey) {
+        return orders.findByIdempotencyKey(idempotencyKey)
+            .map(OrderResponse::from)
+            .orElseGet(() -&gt; {
+                Order order = orders.saveAndFlush(Order.create(cmd, idempotencyKey));
+                OrderPlacedEvent event = new OrderPlacedEvent(
+                    UUID.randomUUID(), order.getId(), order.getPayloadJson(), Instant.now()
+                );
+                outbox.save(OutboxRecord.pending(
+                    &quot;food.orders.placed&quot;,
+                    order.getRestaurantId().toString(), // partition key preserves ordering
+                    writeJson(event)
+                ));
+                return OrderResponse.from(order);
+            });
+    }
+}</code></pre>
+</div>
+          <div class="code-block" data-lang="sql">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">PostgreSQL</span>
+      <span class="code-file">outbox_claim.sql</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-sql">-- Relay worker polls safely across multiple replicas without duplicate claims
+WITH batch AS (
+    SELECT id
+    FROM outbox_events
+    WHERE status = &#x27;PENDING&#x27;
+    ORDER BY created_at
+    LIMIT 100
+    FOR UPDATE SKIP LOCKED
+)
+UPDATE outbox_events o
+SET status = &#x27;IN_FLIGHT&#x27;, claimed_at = NOW()
+FROM batch
+WHERE o.id = batch.id
+RETURNING o.id, o.topic, o.partition_key, o.payload;</code></pre>
+</div>
+
+          <p>
+            On the consumer side, assume <strong>at-least-once delivery always</strong> — even with <code>enable.idempotence=true</code> on the producer, consumer rebalances after partial processing replay offsets. Make every consumer idempotent by inserting the event's unique <code>event_id</code> into a <code>processed_events</code> table inside the same local transaction as the state change (<code>INSERT ... ON CONFLICT DO NOTHING</code>), and route poison pills to a Dead Letter Topic with original headers and stack metadata intact.
+          </p>
+        </section>
+
+        <section id="diagnostics">
+          <span class="section-num">Section 08</span>
+          <h2>Production Diagnostics: JFR, Async-Profiler &amp; Telemetry Hygiene</h2>
+          <p>
+            Never debug latency spikes by restarting pods first or guessing at <code>-Xmx</code>. Capture objective runtime evidence before touching production state.
+          </p>
+
+          <div class="code-block" data-lang="bash">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="code-lang">Shell</span>
+      <span class="code-file">diagnostics-playbook.sh</span>
+    </div>
+    <button type="button" class="code-copy-btn" aria-label="Copy code snippet">Copy</button>
+  </div>
+  <pre><code class="language-bash"># 1. Inspect live heap allocation churn without a full stop-the-world dump
+jcmd &lt;pid&gt; GC.class_histogram | head -n 30
+
+# 2. Capture 60s of lock contention, allocation, and CPU samples via JFR
+jcmd &lt;pid&gt; JFR.start name=hotpath duration=60s settings=profile filename=/tmp/hotpath.jfr
+
+# 3. Check virtual thread carrier pinning / mounted thread dump
+jcmd &lt;pid&gt; Thread.dump_to_file -format=json /tmp/threads.json
+
+# 4. Async-profiler wall-clock + allocation flamegraph (catches non-CPU I/O stalls)
+./asprof -e wall -d 30 -f /tmp/wall.html &lt;pid&gt;</code></pre>
+</div>
+
+          <div class="callout">
+            <p class="callout-label">Design Trade-off — CPU vs. Wall-Clock Profiling</p>
+            <p>
+              Standard CPU profilers only sample threads currently executing on a core — they completely miss lock contention, slow DNS lookups, JDBC pool waits, and blocked RPCs. Always run <strong>wall-clock profiling</strong> (or JFR <code>jdk.ThreadPark</code> / <code>jdk.JavaMonitorEnter</code> events) when diagnosing p99 latency regressions where CPU looks deceptively idle.
+            </p>
+          </div>
+          <p>
+            For Prometheus/Micrometer metrics, enforce <strong>bounded tag cardinality</strong>: never put raw <code>userId</code>, <code>orderId</code>, <code>requestId</code>, or unnormalized URL paths (<code>/orders/98412</code>) into metric labels. One accidental high-cardinality label blows up TSDB memory and crashes your observability stack during an incident.
+          </p>
+        </section>
+
+        <section id="checklist">
+          <span class="section-num">Section 09</span>
+          <h2>Senior Java PR &amp; Production-Readiness Checklist</h2>
+          <p>
+            A practical review gate you can tick off locally (persists in your browser via <code>localStorage</code>) before promoting a Java microservice change to production:
+          </p>
+
+          <ul class="checklist">
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-1" /><span>Domain outcomes use sealed types/records without catch-all <code>default</code> branches that mask new enum/subtype additions.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-2" /><span>All DTOs/records defensively copy mutable collections and never expose JPA <code>@Entity</code> objects to API responses.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-3" /><span>No remote HTTP, Redis, or synchronous Kafka I/O occurs inside a <code>@Transactional</code> database boundary.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-4" /><span>Virtual threads are never pooled; scarce downstream resources (DB pools, external APIs) have explicit bulkheads/semaphores.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-5" /><span>Request-scoped identity/trace context uses <code>ScopedValue</code> (or guaranteed <code>try/finally</code> cleanup if legacy libraries require MDC/ThreadLocal).</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-6" /><span>Kafka producers/consumers avoid dual-writes (outbox or idempotent retry + DLQ + processed-event deduplication).</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-7" /><span>Container JVM flags leave 25–30% off-heap headroom, write GC logs + continuous JFR ring buffer, and cap Micrometer label cardinality.</span></label></li>
+            <li><label class="checklist-label"><input type="checkbox" id="chk-java-8" /><span>Ingress gateways strip untrusted client identity headers before forwarding to internal microservices.</span></label></li>
+          </ul>
+        </section>
+
+        <nav class="article-pagination" aria-label="Guide navigation">
+  <a href="index.html" class="page-nav-card prev">
+    <span class="page-nav-dir">← Blog hub</span>
+    <span class="page-nav-title">All Skill Tutorials</span>
+    <span class="page-nav-sub">8 senior-level monographs</span>
+  </a>
+  <a href="typescript.html" class="page-nav-card next">
+    <span class="page-nav-dir">Next guide →</span>
+    <span class="page-nav-title">TypeScript &amp; Node.js</span>
+    <span class="page-nav-sub">Type-level design, zero-dep MCP, Angular 19</span>
+  </a>
+</nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Jitendra Pratap Singh &middot; <a href="mailto:livejpsingh@gmail.com" class="inline-link mono">livejpsingh@gmail.com</a> &middot; <span class="mono">@livejpsingh</span>.</p>
+      <div style="display:flex;gap:18px;align-items:center;">
+        <a href="index.html" class="footer-top-link">All Tutorials</a>
+        <a href="../index.html" class="footer-top-link">Portfolio Home</a>
+        <a href="#main-content" class="footer-top-link">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../site-nav.js"></script>
+  <script src="../blog.js"></script>
+</body>
+</html>
