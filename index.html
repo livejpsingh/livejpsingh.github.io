@@ -11,7 +11,7 @@
   <meta property="og:title" content="Jitendra Pratap Singh — Software Engineer" />
   <meta
     property="og:description"
-    content="Portfolio showcasing 25 public repositories across Java 25, TypeScript, Python, C17, Kotlin, and Go — including Enterprise HRMS Portal, BiteStream, AI Session Vault, cstored, VulnMind AI, and SentinelTrace."
+    content="Portfolio showcasing 26 public repositories across Java 25, TypeScript, Python, C17, Kotlin, and Go — including ZeroTrust-AI Control Plane, Enterprise HRMS Portal, BiteStream, AI Session Vault, cstored, VulnMind AI, and SentinelTrace."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -126,6 +126,31 @@
             </a>
           </div>
 
+          <div class="hero-spotlight" id="hero-top-project">
+            <div class="hero-spotlight-top">
+              <span class="hero-spotlight-badge mono">Top Project</span>
+              <a
+                href="https://github.com/livejpsingh/zero-trust"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-repo-link"
+              >
+                zero-trust ↗
+              </a>
+            </div>
+            <div class="hero-spotlight-body">
+              <div class="hero-spotlight-copy">
+                <strong class="hero-spotlight-title">ZeroTrust-AI Control Plane</strong>
+                <p class="hero-spotlight-desc">
+                  Java 25 Zero Trust &amp; PQC control plane — Keycloak 26 OIDC, OPA Rego, JIT governance, Redis kill switch &amp; tamper-evident audit.
+                </p>
+              </div>
+              <button type="button" class="card-inspect-btn hero-spotlight-cta" data-project-id="zero-trust" id="hero-inspect-top">
+                Inspect <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
           <dl class="hero-facts">
             <div class="hero-fact">
               <dt>Status</dt>
@@ -133,11 +158,11 @@
             </div>
             <div class="hero-fact">
               <dt>Public Repos</dt>
-              <dd>25 <span class="muted">(24 original)</span></dd>
+              <dd>26 <span class="muted">(25 original)</span></dd>
             </div>
             <div class="hero-fact">
               <dt>Source Indexed</dt>
-              <dd>2.48 MB <span class="muted">across 6 core languages</span></dd>
+              <dd>2.64 MB <span class="muted">across 6 core languages</span></dd>
             </div>
             <div class="hero-fact">
               <dt>Active Since</dt>
@@ -220,9 +245,9 @@
             <span class="pillar-num mono">03</span>
             <h3 class="pillar-title">Defensive &amp; App Security</h3>
             <p class="pillar-desc">
-              Evidence-first AI-SAST orchestration, zero-dependency static binary triage, OWASP checks, and Keycloak SSO.
+              Zero Trust control planes, PQC-ready cryptography, evidence-first AI-SAST, static binary triage, and Keycloak SSO.
             </p>
-            <span class="pillar-meta mono">vulnMind-Ai &middot; SentinelTrace</span>
+            <span class="pillar-meta mono">zero-trust &middot; vulnMind-Ai &middot; SentinelTrace</span>
           </button>
 
           <button type="button" class="pillar-item" data-filter="data-mobile" id="pillar-data-mobile">
@@ -248,7 +273,7 @@
 
           <div class="filter-bar" role="tablist" aria-label="Filter projects by domain" id="project-filters">
             <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all" id="filter-all">
-              All <span class="filter-count" id="count-all">11</span>
+              All <span class="filter-count" id="count-all">12</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="backend" id="filter-backend">
               Backend &amp; Systems <span class="filter-count" id="count-backend">4</span>
@@ -257,7 +282,7 @@
               AI &amp; MCP <span class="filter-count" id="count-ai">2</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="security" id="filter-security">
-              Security <span class="filter-count" id="count-security">2</span>
+              Security <span class="filter-count" id="count-security">3</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="data-mobile" id="filter-data-mobile">
               Data &amp; Mobile <span class="filter-count" id="count-data-mobile">3</span>
@@ -278,7 +303,7 @@
             <h2 class="section-title">Language footprint &amp; stack</h2>
           </div>
           <p class="section-intro">
-            Byte-weighted distribution across all 24 original public repositories under
+            Byte-weighted distribution across all 25 original public repositories under
             <a href="https://github.com/livejpsingh" target="_blank" rel="noopener noreferrer" class="inline-link">@livejpsingh</a>,
             excluding forks and private repositories.
           </p>
@@ -295,19 +320,19 @@
           <div class="stack-matrix">
             <div class="stack-row">
               <h3 class="stack-category">Languages</h3>
-              <p class="stack-items">Java 25, Python 3.11+, C17, TypeScript, Kotlin, Go, JavaScript, SQL / PLpgSQL</p>
+              <p class="stack-items">Java 25, Python 3.11+, C17, TypeScript, Kotlin, Go, JavaScript, SQL / PLpgSQL, Rego</p>
             </div>
             <div class="stack-row">
               <h3 class="stack-category">Backend &amp; Data</h3>
-              <p class="stack-items">Spring Boot 4, Spring Cloud Gateway, Dapr, Apache Kafka (KRaft), PostgreSQL 16 + pgvector, Flyway, Redis 7, RabbitMQ, DuckDB, Delta Lake, PySpark</p>
+              <p class="stack-items">Spring Boot 4, Spring Cloud Gateway, Dapr mTLS, Apache Kafka (KRaft), PostgreSQL 16 + pgvector, Flyway, Redis 7, RabbitMQ, DuckDB, Delta Lake, PySpark</p>
             </div>
             <div class="stack-row">
               <h3 class="stack-category">AI &amp; Security</h3>
-              <p class="stack-items">Model Context Protocol (MCP), Spring AI, LangGraph state machines, Semgrep, CodeQL, Trivy, Gitleaks, SARIF 2.1.0, Keycloak SSO</p>
+              <p class="stack-items">OPA Rego, Keycloak 26 SSO, PQC (ML-KEM / ML-DSA / SLH-DSA), Model Context Protocol (MCP), Spring AI, LangGraph, Semgrep, CodeQL, Trivy, Gitleaks, SARIF 2.1.0</p>
             </div>
             <div class="stack-row">
               <h3 class="stack-category">Frontend, Mobile &amp; Ops</h3>
-              <p class="stack-items">Angular 19, Tailwind CSS, Jetpack Compose (Material 3), Retrofit 2, Coil, Docker, Kubernetes, CMake, Prometheus, Grafana, Loki, Splunk, SonarQube, GitHub Actions</p>
+              <p class="stack-items">Angular 19, React 19, Tailwind CSS, Jetpack Compose (Material 3), Retrofit 2, Coil, Docker / Podman, Kubernetes, CMake, Prometheus, Grafana, Loki, Splunk, SonarQube, GitHub Actions</p>
             </div>
           </div>
         </div>
@@ -334,7 +359,7 @@
             />
             <label for="archive-sort" class="sr-only">Sort repositories</label>
             <select id="archive-sort" class="select-input">
-              <option value="recent">Sort: Recently pushed</option>
+              <option value="recent">Sort: Pinned &amp; recent</option>
               <option value="name">Sort: Name (A–Z)</option>
               <option value="language">Sort: Language</option>
             </select>
